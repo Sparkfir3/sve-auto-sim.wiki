@@ -47,7 +47,6 @@ An ability's trigger defines when it activates.
 
 All parameter lines must end in a semicolon (`;`).
 
----
 # Effect Definitions
 Effect definitions have the following syntax:
 
