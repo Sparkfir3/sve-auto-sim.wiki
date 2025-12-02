@@ -1,4 +1,5 @@
 - [Home](https://github.com/Sparkfir3/sve-auto-sim/wiki)
+- [Project Setup](https://github.com/Sparkfir3/sve-auto-sim/wiki/Project-Setup)
 - [SVE Script](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Overview)
     - [Card Declaration](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Card-Declaration)
     - [Abilities](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Abilities)
