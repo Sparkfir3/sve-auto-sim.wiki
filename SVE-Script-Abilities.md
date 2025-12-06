@@ -16,24 +16,25 @@ Note that some effects are defined as special [keywords][Keywords], such as "thi
 ## Triggers
 An ability's trigger defines when it activates.
 
-| Syntax                    | Uses Filter | Description                                                                                                                                                          |
-| ------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Fanfare`                 | ❌           | Fanfare                                                                                                                                                              |
-| `LastWords`               | ❌           | Last Words                                                                                                                                                           |
-| `OnLeaveField`            | ❌           | When this card leaves the field                                                                                                                                      |
-| `OnReturnToHandFromField` | ❌           | When this card goes from the field to the player's hand                                                                                                              |
-| `OnEvolve`                | ❌           | On Evolve                                                                                                                                                            |
-| `Strike`                  | ❌           | Strike                                                                                                                                                               |
-| `OnOtherEnterField`       | ✅           | When a card (that is not this card) enters this player's field                                                                                                       |
-| `OnOtherLeaveField`       | ✅           | When a card (that is not this card) leaves this player's field                                                                                                       |
-| `OnOtherAttack`           | ✅           | When a card (that is not this card) on the player's field attacks                                                                                                    |
-| `OnPlaySpell`             | ❌           |                                                                                                                                                                      |
-| `StartMainPhase`          | ❌           | Start of your main phase                                                                                                                                             |
-| `StartOpponentMainPhase`  | ❌           | Start of your opponent's main phase                                                                                                                                  |
-| `StartEndPhase`           | ❌           | Start of your end phase                                                                                                                                              |
-| `Spell`                   | ❌           | Not triggered automatically. Used for spells and specific effects<br>**NOTE:** Spell cards *always* start with the first ability in the list, regardless of trigger. |
-| `Passive`                 | ✅           | Passive Ability, which is always active while this card is on the field.<br>Has unique effects and functionality.                                                    |
-| `Activate`                | ❌           | Activated Ability                                                                                                                                                    |
+| Syntax                     | Uses Filter | Description                                                                                                                                                          |
+| -------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Fanfare`                  | ❌           | Fanfare                                                                                                                                                              |
+| `LastWords`                | ❌           | Last Words                                                                                                                                                           |
+| `OnLeaveField`             | ❌           | When this card leaves the field                                                                                                                                      |
+| `OnReturnToHandFromField`  | ❌           | When this card goes from the field to the player's hand                                                                                                              |
+| `OnEvolve`                 | ❌           | On Evolve                                                                                                                                                            |
+| `Strike`                   | ❌           | Strike                                                                                                                                                               |
+| `OnOtherEnterField`        | ✅           | When a card (that is not this card) enters this player's field                                                                                                       |
+| `OnOtherLeaveField`        | ✅           | When a card (that is not this card) leaves this player's field                                                                                                       |
+| `OnOpponentCardLeaveField` | ✅           | When an opponent's card leaves that player's field                                                                                                                   |
+| `OnOtherAttack`            | ✅           | When a card (that is not this card) on the player's field attacks                                                                                                    |
+| `OnPlaySpell`              | ❌           |                                                                                                                                                                      |
+| `StartMainPhase`           | ❌           | Start of your main phase                                                                                                                                             |
+| `StartOpponentMainPhase`   | ❌           | Start of your opponent's main phase                                                                                                                                  |
+| `StartEndPhase`            | ❌           | Start of your end phase                                                                                                                                              |
+| `Spell`                    | ❌           | Not triggered automatically. Used for spells and specific effects<br>**NOTE:** Spell cards *always* start with the first ability in the list, regardless of trigger. |
+| `Passive`                  | ✅           | Passive Ability, which is always active while this card is on the field.<br>Has unique effects and functionality.                                                    |
+| `Activate`                 | ❌           | Activated Ability                                                                                                                                                    |
 
 ## Ability Parameters
 
@@ -90,8 +91,8 @@ Unless specified otherwise, all target modes only target cards on the field by d
 | `AllLeaders`                 |                                                                                                                                                  |
 | `TriggerCard`                | Card that triggered this effect<br>Used by the `OnOther` family of ability triggers                                                              |
 
-[Ability Cost]: ./ability-costs.html
-[Effect List]: ./effect-list.html
-[Filter Function]: ./filter-functions.html
-[Keywords]: ./keywords-counters.html
-[Value Function]: ./value-functions.html
+[Ability Cost]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Costs
+[Effect List]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Effect-List
+[Filter Function]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Filter-Functions
+[Keywords]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Keywords-Counters
+[Value Function]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Value-Functions

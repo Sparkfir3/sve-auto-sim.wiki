@@ -32,12 +32,13 @@ The following can be used as `<n1>`  or `<n2>` in place of a constant `int` to r
 ## Conditional Functions
 Conditional functions are case-sensitive. If the conditional function is met, returns `<n2>` instead of `<n1>`. If `<n2>` is not provided and the condition is met, `<n2>` defaults to a value of 1.
 
-| Syntax | Function          | Example                                         |
-| ------ | ----------------- | ----------------------------------------------- |
-| `c(X)` | <u>C</u>ombo (X)    | `1c(3)4`<br>1, or if Combo (3), then 4.         |
+| Syntax | Function               | Example                                         |
+| ------ | ---------------------- | ----------------------------------------------- |
+| `c(X)` | <u>C</u>ombo (X)       | `1c(3)4`<br>1, or if Combo (3), then 4.         |
 | `s(X)` | <u>S</u>pellchain (X)  | `1s(3)4`<br>1, or if Spellchain (3), then 4.    |
-| `o`    | <u>O</u>verflow          | `1o4`<br>1, or if Overflow is active, then 4.   |
+| `o`    | <u>O</u>verflow        | `1o4`<br>1, or if Overflow is active, then 4.   |
 | `n(X)` | <u>N</u>ecrocharge (X) | `1n(10)4`<br>1, or if Necrocharge (10), then 4. |
+| `g`    | San<u>g</u>uine        | `1g4`<br>1, of if Sanguine is active, then 4.   |
 
 ## Arithmetic Functions
 Arithmetic functions apply math to both sides of the value formula to calculate the return value. Boolean functions, such as greater than or less than, return 1 if the comparison is true, and return 0 otherwise.

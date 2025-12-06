@@ -22,27 +22,30 @@ See also:
 
 ### Field/EX Area to Zone
 
-| Name              | Args | Target | Filter | Description                                                                 |
-| ----------------- | ---- | ------ | ------ | --------------------------------------------------------------------------- |
-| `ReturnToHand`    |      | ✅      | ✅      | Returns target card to owner's hand                                         |
-| `TopDeck`         |      | ✅      | ✅      | Returns target card to top of owner's deck                                  |
-| `BottomDeck`      |      | ✅      | ✅      | Returns target card to bottom of owner's deck                               |
-| `TopOrBottomDeck` |      | ✅      | ✅      | Player chooses to put target card to the top or bottom of it's owner's deck |
-| `DestroyCard`     |      | ✅      | ✅      | Destroys target card (send to cemetery)                                     |
-| `Banish`          |      | ✅      | ✅      | Banishes target card                                                        |
+| Name                 | Args           | Target | Filter | Description                                                                           |
+| -------------------- | -------------- | ------ | ------ | ------------------------------------------------------------------------------------- |
+| `ReturnToHand`       |                | ✅      | ✅      | Returns target card to owner's hand                                                   |
+| `TopDeck`            |                | ✅      | ✅      | Returns target card to top of owner's deck                                            |
+| `BottomDeck`         |                | ✅      | ✅      | Returns target card to bottom of owner's deck                                         |
+| `TopOrBottomDeck`    |                | ✅      | ✅      | Player chooses to put target card to the top or bottom of it's owner's deck           |
+| `DestroyCard`        |                | ✅      | ✅      | Destroys target card (send to cemetery)                                               |
+| `Banish`             |                | ✅      | ✅      | Banishes target card                                                                  |
+| `ExToFieldAndTarget` | `effectName[]` | ✅      | ✅      | Send target card from EX area to field, then perform the given effects on target card |
 
 See also:
 - `DestroyAndControllerPerformEffect` under the [effect execution](#effect-execution) list
 
 ### Other Zone Movement
 
-| Name                                 | Args                 | Target | Filter | Description                                                                           |
-| ------------------------------------ | -------------------- | ------ | ------ | ------------------------------------------------------------------------------------- |
-| `Discard`                            | `amount`, `filter`¹  | ❌      | ❌²     | Discard specified amount of cards from hand<br>Filter may be omitted                  |
-| `Salvage`                            | `amount`, `filter`¹  | ❌      | ❌²     | Add X cards from cemetery to hand                                                     |
-| `CemeteryToField`                    | `amount`, `filter`¹  | ❌      | ❌²     | Place X cards from cemetery onto the field                                            |
-| `PlaySpellFrom`<br>`Cemetery`        | `filter`             | ❌      | ❌²     | Play target spell from cemetery, using its cost                                       |
-| `PlaySpellFrom`<br>`CemeterySetCost` | `filter`, `amount`   | ❌      | ❌²     | Play target spell from cemetery, ignoring its cost and using the given amount instead |
+| Name                                 | Args                | Target | Filter | Description                                                                                                            |
+| ------------------------------------ | ------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `Discard`                            | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand<br>Filter may be omitted                                                   |
+| `DiscardFromOpponentHand`            | `amount`            | ❌      | ❌      | View the opponent's hand and discard specified amount of cards from their hand                                         |
+| `Salvage`                            | `amount`, `filter`¹ | ❌      | ❌²     | Add X cards from cemetery to hand                                                                                      |
+| `CemeteryToField`                    | `amount`, `filter`¹ | ❌      | ❌²     | Place X cards from cemetery onto the field                                                                             |
+| `CemeteryToField`                    |                     | ✅      | ❌      | Only supports target mode `TriggerCard`<br>Places the card that triggered this effect from the cemetery onto the field |
+| `PlaySpellFrom`<br>`Cemetery`        | `filter`            | ❌      | ❌²     | Play target spell from cemetery, using its cost                                                                        |
+| `PlaySpellFrom`<br>`CemeterySetCost` | `filter`, `amount`  | ❌      | ❌²     | Play target spell from cemetery, ignoring its cost and using the given amount instead                                  |
 
 ¹ The min/max target amount should be included in the `amount` and not the `filter`
 ² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
@@ -97,22 +100,23 @@ Effects that handle creating tokens
 ## Effect Execution
 Effects that handle unique effect execution, such as performing multiple effects in order or choosing from a list
 
-| Name                                | Args           | Target | Filter | Description                                                                                                 |
-| ----------------------------------- | -------------- | ------ | ------ | ----------------------------------------------------------------------------------------------------------- |
-| `DestroyAndControllerPerformEffect` | `effectName[]` | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`               |
-| `Sequence`                          | `effectName[]` | ❌      | ❌      | Performs all given effects in order, max 5                                                                  |
-| `ChooseFromList`                    | `effectName[]` | ❌      | ❌      | Player chooses 1 effect from the given list, max 5                                                          |
-| `OpponentPerformEffect`             | `effectName`   | ✅      | ✅      | Opponent performs the given effect¹                                                                         |
-| `PerformAsEachTarget`               | `effectName`   | ✅      | ✅      | Perform the given effect once for each target card, as if each card performed the effect with target `Self` |
+| Name                                | Args           | Target | Filter | Description                                                                                         |
+| ----------------------------------- | -------------- | ------ | ------ | --------------------------------------------------------------------------------------------------- |
+| `DestroyAndControllerPerformEffect` | `effectName[]` | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`       |
+| `Sequence`                          | `effectName[]` | ❌      | ❌      | Performs all given effects in order, max 5                                                          |
+| `ChooseFromList`                    | `effectName[]` | ❌      | ❌      | Player chooses 1 effect from the given list, max 5                                                  |
+| `OpponentPerformEffect`             | `effectName`   | ✅      | ✅      | Opponent performs the given effect¹                                                                 |
+| `PerformAsEachTarget`               | `effectName`   | ✅      | ✅      | Perform the given effect once for each target card, maintaining the effect's target mode and filter |
 
 ¹ Detailed breakdown coming soon (tm)
 
 ## Other Effects
 
-| Name        | Args                           | Target | Filter | Description                                   |
-| ----------- | ------------------------------ | ------ | ------ | --------------------------------------------- |
-| `CheckTop`  | `amount`, `cardCheckActions[]` | ❌      | ❌      | See [Check Top Deck](#check-top-deck) section |
-| `ExtraTurn` |                                | ❌      | ❌      | Take an extra turn after this one             |
+| Name        | Args                           | Target | Filter | Description                                                          |
+| ----------- | ------------------------------ | ------ | ------ | -------------------------------------------------------------------- |
+| `Evolve`    |                                | ✅      | ✅      | Evolves target card, as long as a valid target is in the Evolve Deck |
+| `CheckTop`  | `amount`, `cardCheckActions[]` | ❌      | ❌      | See [Check Top Deck](#check-top-deck) section                        |
+| `ExtraTurn` |                                | ❌      | ❌      | Take an extra turn after this one                                    |
 
 ### Check Top Deck
 The `CheckTop` effect and its unique argument, `cardCheckActions[]`, is used to perform actions from the top of the deck, such as scrying or milling. A maximum of 3 check actions can be provided.
