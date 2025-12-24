@@ -15,14 +15,15 @@ Currently, a card cannot have more than 1 instance of any given keyword, with th
 ## Effects as Keywords
 The following are uSVE internal "keywords" used to handle certain passive effects:
 
-| Keyword             | Description                                                                  |
-| ------------------- | ---------------------------------------------------------------------------- |
-| `IgnoreWard`        | This card ignores ward                                                       |
-| `PutOnFieldEngaged` | This card is put onto the field engaged                                      |
-| `CannotAttack`      | This card cannot attack                                                      |
-| `CannotDealDamage`  | This card cannot deal damage                                                 |
-| `Plus1Damage`       | This (follower) deals 1 more damage<br>(not the same as an attack stat buff) |
-| `Plus2Damage`       | This (follower) deals 2 more damage<br>(not the same as an attack stat buff) |
+| Keyword                                         | Description                                                                     |
+| ----------------------------------------------- | ------------------------------------------------------------------------------- |
+| `IgnoreWard`                                    | This card ignores ward                                                          |
+| `PutOnFieldEngaged`                             | This card is put onto the field engaged                                         |
+| `CannotAttack`                                  | This card cannot attack                                                         |
+| `CannotDealDamage`                              | This card cannot deal damage                                                    |
+| `UseDefAsAtk`                                   | This card deals damage equal to its defense instead of its attack               |
+| `Plus1Damage`<br>`Plus2Damage`<br>`Plus4Damage` | This follower deals X more combat damage<br>(separate from an attack stat buff) |
+| `DamageReduction1`                              | This follower takes 1 less damage from combat                                   |
 
 # Counters
 List of supported counter names:

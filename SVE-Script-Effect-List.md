@@ -9,6 +9,7 @@ Effects that handle moving a card from one zone to another
 | ---------------------- | ---------------------------------------- | ------ | ------ | ------------------------------------------------------------------------------------- |
 | `DrawCard`             | `amount`                                 | ✅      | ❌      | Target player draws X cards                                                           |
 | `DrawThenDamage`       | `amount` (to draw), `amount` (to damage) | ✅      | ✅      | Target a card, draw X cards, then deal damage Y to targeted card                      |
+| `RedrawHand`           | `amount`                                 | ❌      | ❌      | Send all cards in hand to deck, shuffle, then draw X cards                            |
 | `TopDeckToEx`          | `amount`                                 | ❌      | ❌      | Send top card of player's deck to the EX area                                         |
 | `TopDeckToExAndTarget` | `amount`, `effectName[]`                 | ❌      | ❌      | Send top card of player's deck to the EX area and perform given effects as `Sequence` |
 | `Search`               | `amount`, `filter`, `searchAction`¹      | ❌      | ❌²     | Search X cards from deck, and send them to specified zone                             |
@@ -30,6 +31,7 @@ See also:
 | `TopOrBottomDeck`    |                | ✅      | ✅      | Player chooses to put target card to the top or bottom of it's owner's deck           |
 | `DestroyCard`        |                | ✅      | ✅      | Destroys target card (send to cemetery)                                               |
 | `Banish`             |                | ✅      | ✅      | Banishes target card                                                                  |
+| `SendToExArea`       |                | ✅      | ✅      | Send target card to EX area                                                           |
 | `ExToFieldAndTarget` | `effectName[]` | ✅      | ✅      | Send target card from EX area to field, then perform the given effects on target card |
 
 See also:
@@ -39,7 +41,8 @@ See also:
 
 | Name                                 | Args                | Target | Filter | Description                                                                                                            |
 | ------------------------------------ | ------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `Discard`                            | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand<br>Filter may be omitted                                                   |
+| `Discard`                            | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand (to cemetery)<br>Filter may be omitted                                     |
+| `DiscardToBottomDeck`                | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand to bottom of deck<br>Filter may be omitted                                 |
 | `DiscardFromOpponentHand`            | `amount`            | ❌      | ❌      | View the opponent's hand and discard specified amount of cards from their hand                                         |
 | `Salvage`                            | `amount`, `filter`¹ | ❌      | ❌²     | Add X cards from cemetery to hand                                                                                      |
 | `CemeteryToField`                    | `amount`, `filter`¹ | ❌      | ❌²     | Place X cards from cemetery onto the field                                                                             |
@@ -104,6 +107,7 @@ Effects that handle unique effect execution, such as performing multiple effects
 | ----------------------------------- | -------------- | ------ | ------ | --------------------------------------------------------------------------------------------------- |
 | `DestroyAndControllerPerformEffect` | `effectName[]` | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`       |
 | `Sequence`                          | `effectName[]` | ❌      | ❌      | Performs all given effects in order, max 5                                                          |
+| `TargetForSequence`                 | `effectName[]` | ✅      | ✅      | Select target cards, then perform effects as `Sequence` with filters limited to targeted cards      |
 | `ChooseFromList`                    | `effectName[]` | ❌      | ❌      | Player chooses 1 effect from the given list, max 5                                                  |
 | `OpponentPerformEffect`             | `effectName`   | ✅      | ✅      | Opponent performs the given effect¹                                                                 |
 | `PerformAsEachTarget`               | `effectName`   | ✅      | ✅      | Perform the given effect once for each target card, maintaining the effect's target mode and filter |
@@ -196,7 +200,7 @@ Modified costs only apply to cards played from hand or the EX area
 | `filter`             | [Filter Function][Filter Function] | Only applicable when used as an arg and *not* a target modifier (when inside parentheses, and not after the `to` keyword)                                |
 | `tokenName`          | String                             | Must surround in quotes if the name contains a comma                                                                                                     |
 | `tokenOption`        | Enum                               | - `Field`<br>- `ExArea`<br>- `FieldOverflowToEx`<br>- `ChooseForEachFieldOrEx`                                                                           |
-| `searchAction`       | Enum                               | - `Hand`<br>- `Cemetery`                                                                                                                                 |
+| `searchAction`       | Enum                               | - `Hand`<br>- `Cemetery`<br>- `Field`                                                                                                                    |
 | `cardCheckActions[]` | List of Actions                    | See [Check Top Deck](#check-top-deck) section<br>Minimum of 1, maximum of 3                                                                              |
 | `effectName`         | String                             | The defined `name` of an ability on this card                                                                                                            |
 | `effectName[]`       | List of Strings                    | List of strings, each one being the defined `name` of an ability, separated by commas. Quotation marks optional.<br>Minimum of 1, maximum of 5           |

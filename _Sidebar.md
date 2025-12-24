@@ -11,3 +11,4 @@
     - [Example Scripts](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Examples)
 - [Adding New Cards](https://github.com/Sparkfir3/sve-auto-sim/wiki/Adding-New-Cards)
     - [Creating New Effects](https://github.com/Sparkfir3/sve-auto-sim/wiki/Creating-New-Effects)
+    - [Creating Card Text Data](https://github.com/Sparkfir3/sve-auto-sim/wiki/Creating-Card-Text-Data)

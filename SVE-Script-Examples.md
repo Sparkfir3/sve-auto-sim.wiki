@@ -21,8 +21,7 @@ text "Ward.
 While this card is on your field, your other Pixie followers have Rush.";
 
 keywords Ward;
-ability Fanfare name "Fanfare" {
-    text "Put up to 9 Fairy tokens onto your field or into your EX area.";  
+ability Fanfare name "Fanfare" { 
     effect SummonToken(Fairy, ChooseForEachFieldOrEx, 9);
 }
 ability Passive name "Give Rush" {
@@ -51,7 +50,6 @@ text "[fanfare] Give each Pixie token on your field [attack]+1/[defense]+1.
 While this card is on your field, your Pixie tokens have Assail. Whenever a Pixie token is put onto your field, give it [attack]+1/[defense]+1.";
 
 ability Fanfare {
-    text "Give each Pixie token on your field [attack]+1/[defense]+1.";
     effect GiveStat(AtkDef, 1) to AllPlayerCards Kt(Pixie);
 }
 ability Passive name "Give Assail" {
@@ -59,7 +57,6 @@ ability Passive name "Give Assail" {
 }
 ability OnOtherEnterField {
     filter Kt(Pixie);  
-    text "Whenever a Pixie token is put onto your field, give it [attack]+1/[defense]+1.";
     effect GiveStat(AtkDef, 1) to TriggerCard;
 }
 ```
@@ -84,11 +81,9 @@ stats 3/3;
 text "[fanfare] Select an enemy follower on the field and deal it 2 damage. Spellchain (5): Deal 4 damage instead. SC (10): Deal 2 damage to that follower's leader. (If you have at least 5 spells in your cemetery, perform Spellchain (5). Then, if you have at least 10 spells, perform SC (10).)";
 
 ability Fanfare {
-    text "Select an enemy follower on the field and deal it 2 damage. Spellchain (5): Deal 4 damage instead. SC (10): Deal 2 damage to that follower's leader.";
     effect Sequence("Damage Follower", "Damage Leader");
 }
 ability Spell name "Damage Follower" {
-    text "Select an enemy follower on the field and deal it 2 damage. Spellchain (5): Deal 4 damage instead. SC (10): Deal 2 damage to that follower's leader.";
     effect DealDamage(2s(5)4) to TargetOpponentCard F;
 }
 ability Spell name "Damage Leader" {

@@ -1,6 +1,8 @@
-To add new cards, they must be written in an SVE script `.txt` file, imported into Unity, and compiled, and the image downloader needs to be updated to support the new cards.
+To add new cards, they must be written in an SVE script `.txt` file and imported into Unity, and then:
+- Update the image downloader to download the new cards
+- Compile the SVE script
+- Create and refine a card text data JSON file
 
----
 # Updating the Image Downloader
 The image downloader should be updated before compiling new SVE script cards, otherwise new cards will not have any images after they are added.
 
@@ -17,7 +19,6 @@ The image downloader should be updated before compiling new SVE script cards, ot
 
 Downloaded images can be found in the [Unity Persistent Data Path folder][Persistent Data Path], under the subfolder path: `uSVE Sim Team/Unofficial SVE Simulator/SVESimData/Images`
 
----
 # Compiling SVE Scripts
 To compile and test SVE scripts:
 - Place the script (as a `.txt` file) into the `Data/Resources/SveScripts` folder
@@ -32,4 +33,10 @@ To compile and test SVE scripts:
 
 If new effects/keywords/etc are not compiling, make sure that the SVE script parser has been updated to handle the new items correctly.
 
+# Creating Card Text Data
+Card text data files contain all the text to display for cards and their effects, and should only be created after an SVE script is complete and successfully compiles into the card library.
+
+For details on creating card text data files, see the [Creating Card Text Data][Text Data] page.
+
 [Persistent Data Path]: https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Application-persistentDataPath.html
+[Text Data]: https://github.com/Sparkfir3/sve-auto-sim/wiki/Creating-Card-Text-Data

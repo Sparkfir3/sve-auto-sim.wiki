@@ -23,7 +23,6 @@ While this card is on your field, your other Pixie followers have Rush.";
 
 keywords Ward;
 ability Fanfare name "Fanfare" {
-    text "Put up to 9 Fairy tokens onto your field or into your EX area.";  
     effect SummonToken(Fairy, ChooseForEachFieldOrEx, 9);
 }
 ability Passive name "Give Rush" {
