@@ -40,7 +40,8 @@ Outside of being the first ability on a spell card, the `Spell` trigger is used 
 | `StartOpponentMainPhase`   | ❌           | Start of your opponent's main phase                                                                                                                                 |
 | `StartEndPhase`            | ❌           | Start of your end phase                                                                                                                                             |
 | `Spell`                    | ❌           | Not triggered automatically. Used for spells and specific effects<br>**NOTE:** Spell cards *always* start with the first ability in the list, regardless of trigger |
-| `Passive`                  | ✅           | Passive Ability, which is always active while this card is on the field.<br>Has a unique effect list and functionality.                                             |
+| `Passive`                  | ✅           | Passive Ability, which is always active while this card is on the field<br>Has a unique effect list and functionality                                               |
+| `ModifiedCost`             | ✅           | Defines an alternate or reduced cost that can be used to play this card<br>Has a unique effect list and functionality                                               |
 | `Activate`                 | ❌           | Activated Ability                                                                                                                                                   |
 
 ## Ability Parameters
@@ -96,7 +97,7 @@ Unless specified otherwise, all target modes only target cards on the field by d
 | `TargetOpponentCardOrLeader` | Target card(s) on opponent player's field, or opponent leader<br>Filters do not affect being able to target a leader                             |
 | `TargetOpponentCardEx`       | Target card(s) on opponent player's EX area                                                                                                      |
 | `AllCards`                   | All cards on both player's fields                                                                                                                |
-| `TargetCards`                | Target card(s) on either/both player's fields                                                                                                    |
+| `TargetCard`                 | Target card(s) on either/both player's fields                                                                                                    |
 | `AllPlayers`                 |                                                                                                                                                  |
 | `AllLeaders`                 |                                                                                                                                                  |
 | `TriggerCard`                | Card that triggered this effect<br>Used by the `OnOther` family of ability triggers                                                              |

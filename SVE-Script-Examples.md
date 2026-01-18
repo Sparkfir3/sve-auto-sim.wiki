@@ -21,11 +21,27 @@ text "Ward.
 While this card is on your field, your other Pixie followers have Rush.";
 
 keywords Ward;
-ability Fanfare name "Fanfare" { 
+ability Fanfare { 
     effect SummonToken(Fairy, ChooseForEachFieldOrEx, 9);
 }
 ability Passive name "Give Rush" {
     effect GiveKeyword(Rush, WhileOnField) to AllPlayerCards Ft(Pixie)X;
+}
+```
+Text Data:
+```
+{
+    "id": "SD01-001EN",
+    "name": "Aria, Fairy Princess",
+    "trait": "Pixie / Princess",
+    "cardText": "Ward.\n[fanfare] Put up to 9 Fairy tokens onto your field or into your EX area.\nWhile this card is on your field, your other Pixie followers have Rush.",
+    "effectText": [
+	    {
+	        "key": "Fanfare",
+	        "trigger": "[fanfare]",
+	        "body": "Put up to 9 Fairy tokens onto your field or into your EX area."
+		}
+	]
 }
 ```
 
@@ -60,6 +76,26 @@ ability OnOtherEnterField {
     effect GiveStat(AtkDef, 1) to TriggerCard;
 }
 ```
+Text Data:
+```
+{
+    "id": "SD01-002EN",
+    "name": "Titania's Sanctuary",
+    "trait": "Pixie / Princess",
+    "cardText": "[fanfare] Give each Pixie token on your field [attack]+1/[defense]+1.\nWhile this card is on your field, your Pixie tokens have Assail. Whenever a Pixie token is put onto your field, give it [attack]+1/[defense]+1.",
+    "effectText": [
+		{
+	        "key": "Fanfare",
+	        "trigger": "[fanfare]",
+	        "body": "Give each Pixie token on your field [attack]+1/[defense]+1."
+		},
+	    {
+	        "key": "OnOtherEnterField",
+	        "body": "Whenever a Pixie token is put onto your field, give it [attack]+1/[defense]+1."
+		}
+	]
+}
+```
 
 ## [Lightning Shooter](https://en.shadowverse-evolve.com/cards/?cardno=SD03-007EN)
 Original Text:
@@ -89,5 +125,21 @@ ability Spell name "Damage Follower" {
 ability Spell name "Damage Leader" {
     condition s(10);
     effect DealDamage(2) to OpponentLeader;
+}
+```
+Text Data:
+```
+{
+    "id": "BP01-070EN",
+    "name": "Lightning Shooter",
+    "trait": "Mage",
+    "cardText": "[fanfare] Select an enemy follower on the field and deal it 2 damage. Spellchain (5): Deal 4 damage instead. SC (10): Deal 2 damage to that follower's leader.",
+    "effectText": [
+	    {
+	        "key": "Fanfare",
+	        "trigger": "[fanfare]",
+	        "body": "Select an enemy follower on the field and deal it 2 damage. Spellchain (5): Deal 4 damage instead. SC (10): Deal 2 damage to that follower's leader."
+	    }
+    ]
 }
 ```

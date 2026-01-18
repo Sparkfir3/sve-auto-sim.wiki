@@ -97,7 +97,7 @@ Effects that handle creating tokens
 | `Transform`            | `tokenName`                                          | ✅      | ✅      | Transform target card into specified token                                                            |
 
 ¹ The effects are performed as normal, with the `filter` of the effect updated to only accept the summoned tokens. For example:
-- `AllPlayerCards` with target all tokens (on the field) that were summoned
+- `AllPlayerCards` will target all tokens (on the field) that were summoned by this effect
 - `TargetPlayerCard` has the player choose a target(s) only from the summoned tokens (on the field)
 
 ## Effect Execution
@@ -107,12 +107,14 @@ Effects that handle unique effect execution, such as performing multiple effects
 | ----------------------------------- | -------------- | ------ | ------ | --------------------------------------------------------------------------------------------------- |
 | `DestroyAndControllerPerformEffect` | `effectName[]` | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`       |
 | `Sequence`                          | `effectName[]` | ❌      | ❌      | Performs all given effects in order, max 5                                                          |
-| `TargetForSequence`                 | `effectName[]` | ✅      | ✅      | Select target cards, then perform effects as `Sequence` with filters limited to targeted cards      |
+| `TargetForSequence`                 | `effectName[]` | ✅¹     | ✅      | Select target cards, then perform effects as `Sequence` with filters limited to targeted cards      |
 | `ChooseFromList`                    | `effectName[]` | ❌      | ❌      | Player chooses 1 effect from the given list, max 5                                                  |
-| `OpponentPerformEffect`             | `effectName`   | ✅      | ✅      | Opponent performs the given effect¹                                                                 |
+| `OpponentPerformEffect`             | `effectName`   | ✅      | ✅      | Opponent performs the given effect                                                                  |
 | `PerformAsEachTarget`               | `effectName`   | ✅      | ✅      | Perform the given effect once for each target card, maintaining the effect's target mode and filter |
 
-¹ Detailed breakdown coming soon (tm)
+¹ The effects are performed as normal, with the `filter` of the effects updated to only accept the targeted cards. For example:
+- `AllPlayerCards` will perform the effect on all targeted cards (on the field), ignoring all other cards on the field
+- `TargetPlayerCard` has the player choose another target(s) out of the original targeted cards (on the field)
 
 ## Other Effects
 
@@ -182,7 +184,7 @@ Modify cost abilities (using the `ModifiedCost` trigger) also have a separate li
 
 | Name            | Args     | Has Target | Has Filter | Description                                                                                                                                                                                                          |
 | --------------- | -------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ReducedCost`   | `amount` | ❌          | ❌          | Reduces the play point cost by the given amount<br>Negative reduce amount is not supported<br>Final cost will be clamped to 0 or higher.                                                                             |
+| `ReducedCost`   | `amount` | ❌          | ❌          | Reduces the base play point cost by the given amount<br>Negative reduce amount (increased cost) is not supported<br>Final cost will be clamped to 0 or higher                                                        |
 | `AlternateCost` |          | ❌          | ❌          | Defines that the card has an alternate cost that can be used instead of their normal play point cost<br>The specific alt cost must be defined as a cost in the ability definition (outside of the effect definition) |
 
 Modified costs only apply to cards played from hand or the EX area
@@ -191,20 +193,20 @@ Modified costs only apply to cards played from hand or the EX area
 
 # List of Effect Arguments
 
-| Name                 | Type                               | Notes                                                                                                                                                    |
-| -------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `amount`             | [Value Function][Value Function]   |                                                                                                                                                          |
-| `keyword`            | [Keyword][Keywords]                |                                                                                                                                                          |
-| `counter`            | Counter                            |                                                                                                                                                          |
-| `stat`               | Enum                               | - `Attack` or `Atk`<br>- `Defense` or `Def`<br>- `AttackDefense` or `AtkDef`<br>- `EvolveCost`<br>- `MaxPlayPoints` or `MaxPP`<br>- `PlayPoints` or `PP` |
-| `filter`             | [Filter Function][Filter Function] | Only applicable when used as an arg and *not* a target modifier (when inside parentheses, and not after the `to` keyword)                                |
-| `tokenName`          | String                             | Must surround in quotes if the name contains a comma                                                                                                     |
-| `tokenOption`        | Enum                               | - `Field`<br>- `ExArea`<br>- `FieldOverflowToEx`<br>- `ChooseForEachFieldOrEx`                                                                           |
-| `searchAction`       | Enum                               | - `Hand`<br>- `Cemetery`<br>- `Field`                                                                                                                    |
-| `cardCheckActions[]` | List of Actions                    | See [Check Top Deck](#check-top-deck) section<br>Minimum of 1, maximum of 3                                                                              |
-| `effectName`         | String                             | The defined `name` of an ability on this card                                                                                                            |
-| `effectName[]`       | List of Strings                    | List of strings, each one being the defined `name` of an ability, separated by commas. Quotation marks optional.<br>Minimum of 1, maximum of 5           |
-| `passiveDuration`    | Enum                               | - `WhileOnField`<br>- `OpponentTurn`                                                                                                                     |
+| Name                 | Type                               | Notes                                                                                                                                                                |
+| -------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `amount`             | [Value Function][Value Function]   |                                                                                                                                                                      |
+| `keyword`            | [Keyword][Keywords]                |                                                                                                                                                                      |
+| `counter`            | Counter                            |                                                                                                                                                                      |
+| `stat`               | Enum                               | - `Attack` or `Atk`<br>- `Defense` or `Def`<br>- `AttackDefense` or `AtkDef`<br>- `EvolveCost`<br>- `Cost`<br>- `MaxPlayPoints` or `MaxPP`<br>- `PlayPoints` or `PP` |
+| `filter`             | [Filter Function][Filter Function] | Only applicable when used as an arg and *not* a target modifier (when inside parentheses, and not after the `to` keyword)                                            |
+| `tokenName`          | String                             | Must surround in quotes if the name contains a comma                                                                                                                 |
+| `tokenOption`        | Enum                               | - `Field`<br>- `ExArea`<br>- `FieldOverflowToEx`<br>- `ChooseForEachFieldOrEx`                                                                                       |
+| `searchAction`       | Enum                               | - `Hand`<br>- `Cemetery`<br>- `Field`                                                                                                                                |
+| `cardCheckActions[]` | List of Actions                    | See [Check Top Deck](#check-top-deck) section<br>Minimum of 1, maximum of 3                                                                                          |
+| `effectName`         | String                             | The defined `name` of an ability on this card                                                                                                                        |
+| `effectName[]`       | List of Strings                    | List of strings, each one being the defined `name` of an ability, separated by commas. Quotation marks optional.<br>Minimum of 1, maximum of 5                       |
+| `passiveDuration`    | Enum                               | - `WhileOnField`<br>- `OpponentTurn`                                                                                                                                 |
 
 [Filter Function]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Filter-Functions
 [Keywords]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Keywords-Counters

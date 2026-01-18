@@ -10,7 +10,7 @@ The following game keywords are supported:
 - Aura
 - Quick
 - Stack
-Currently, a card cannot have more than 1 instance of any given keyword, with the exception of `Stack`, as that is handled internally as a counter, which has different logic than normal keywords. This may be updated later, if needed.
+Currently, a card cannot have more than 1 instance of any given keyword, with the exception of `Stack`, as that is handled internally as a counter, which has different logic than normal keywords. 
 
 ## Effects as Keywords
 The following are uSVE internal "keywords" used to handle certain passive effects:
