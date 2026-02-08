@@ -18,7 +18,7 @@ An ability's trigger defines when it activates.
 
 A note about spell cards and triggers: spell cards will execute their first ability listed with the `Spell` trigger, and will not trigger any other abilities automatically (use the `Sequence` effect to have a spell card perform multiple abilities/effects in a row).
 
-Outside of being the first ability on a spell card, the `Spell` trigger is used to define abilities that do not trigger on their own, to be called by other abilities on that card (such as `Sequence` or `ChooseFromList`), and as such can be used on non-spell cards.
+Outside of being the first ability on a spell card, the `Spell` trigger is used to define abilities that do not trigger on their own, to be called by other abilities on that card (such as `Sequence` or `ChooseFromList`).
 
 | Syntax                     | Uses Filter | Description                                                                                                                                                         |
 | -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -30,10 +30,12 @@ Outside of being the first ability on a spell card, the `Spell` trigger is used 
 | `Strike`                   | ❌           | Strike                                                                                                                                                              |
 | `FollowerStrike`           | ❌           | Follower Strike                                                                                                                                                     |
 | `LeaderStrike`             | ❌           | Leader Strike                                                                                                                                                       |
+| `OnDealCombatDamage`       | ❌           | On deal combat damage                                                                                                                                               |
 | `OnOtherEnterField`        | ✅           | When a card (that is not this card) enters this player's field                                                                                                      |
 | `OnOtherLeaveField`        | ✅           | When a card (that is not this card) leaves this player's field                                                                                                      |
 | `OnOpponentCardLeaveField` | ✅           | When an opponent's card leaves that player's field                                                                                                                  |
 | `OnOtherAttack`            | ✅           | When a card (that is not this card) on the player's field attacks                                                                                                   |
+| `OnOtherEvolve`            | ✅           | When another card on the player's field evolves                                                                                                                     |
 | `OnPlaySpell`              | ❌           |                                                                                                                                                                     |
 | `OnDiscard`                | ❌           | When this card is discarded (hand to cemetery)                                                                                                                      |
 | `StartMainPhase`           | ❌           | Start of your main phase                                                                                                                                            |
@@ -101,6 +103,29 @@ Unless specified otherwise, all target modes only target cards on the field by d
 | `AllPlayers`                 |                                                                                                                                                  |
 | `AllLeaders`                 |                                                                                                                                                  |
 | `TriggerCard`                | Card that triggered this effect<br>Used by the `OnOther` family of ability triggers                                                              |
+
+# The "Flow Chart" Analogy
+A good way to view abilities (and how some effects interact with them) is to view each ability as a flow chart node, or a code function.
+
+An ability's trigger defines when/how that ability is called:
+- `Passive`-type abilities are always active
+- All other triggers, except `Spell`, are called during their specific timing
+- `Spell` trigger abilities are called:
+	- If on a spell card, when that spell is played (only if this ability/node is the first one in the list)
+	- If another ability (another flow chart node) calls it
+
+The other properties of the ability can be viewed as:
+- `name` - the function name
+- `effect` - the primary content/functionality of the ability
+- `cost` - the cost needed to execute this ability
+- `condition` - an `if !<condition> then return;` statement before the effect
+- `filter` - modifies the ability trigger
+
+While most nodes on our theoretical-flow-chart will be floating/not connected to anything, some effects will form connections or paths between nodes. For example:
+- The `Sequence` effect will call the given list of nodes/functions in order
+- The `[Action]AndTarget` style of effects call the given list of nodes in order, but modifies the properties of those nodes before calling them
+	- For example, with these effects specifically, the called node's effect's `filter` field (if it has one) is modified, appending a special filter function that only filters for the relevant cards
+- The `PerformAsEachTarget` effect takes a different card and has it call a copy of this card's ability
 
 [Ability Cost]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Costs
 [Effect List]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Effect-List

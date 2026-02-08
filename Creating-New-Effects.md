@@ -1,4 +1,4 @@
-To create a new effect, start by creating a new C# script in the approriate subfolder in the [`Scripts/Gameplay/CardAbilities/Effects`][Effects Folder] folder. An effect script template is available under `Right Click > Create/Script/SVE Effect`
+To create a new effect, start by creating a new C# script in the appropriate subfolder in the [`Scripts/Gameplay/CardAbilities/Effects`][Effects Folder] folder. An effect script template is available under `Right Click > Create/Script/SVE Effect`
 
 The new script's class should be in the `SVESimulator` namespace and inherit from `SveEffect` (the template does this for you), and implement the `Resolve()` function, which is where the execution logic occurs.
 
@@ -13,7 +13,7 @@ The appropriate `IntField`, `StringField`, or `EnumField` property is required, 
 
 ### Implementing Resolve
 Some core points on implementing the `Resolve` function logic:
-- The `ResolveOnTarget()` function (inherited from `SveEffect`) lets you use the `target` argument enum to obtain the appropriate targeted card(s) to perform effects on
+- The `ResolveOnTarget()` function (inherited from `SveEffect`) lets you use the `target` argument Enum to obtain the appropriate targeted card(s) to perform effects on
 - Effects will primarily use the `PlayerEventControllerLocal` class, fetched from the `player.LocalEvents` variable, to perform actions on cards or players
 
 ---

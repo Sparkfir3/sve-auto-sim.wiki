@@ -7,7 +7,7 @@ Effects that handle moving a card from one zone to another
 
 | Name                   | Args                                     | Target | Filter | Description                                                                           |
 | ---------------------- | ---------------------------------------- | ------ | ------ | ------------------------------------------------------------------------------------- |
-| `DrawCard`             | `amount`                                 | ✅      | ❌      | Target player draws X cards                                                           |
+| `Draw` / `DrawCard`    | `amount`                                 | ✅      | ❌      | Target player draws X cards                                                           |
 | `DrawThenDamage`       | `amount` (to draw), `amount` (to damage) | ✅      | ✅      | Target a card, draw X cards, then deal damage Y to targeted card                      |
 | `RedrawHand`           | `amount`                                 | ❌      | ❌      | Send all cards in hand to deck, shuffle, then draw X cards                            |
 | `TopDeckToEx`          | `amount`                                 | ❌      | ❌      | Send top card of player's deck to the EX area                                         |
@@ -37,13 +37,23 @@ See also:
 See also:
 - `DestroyAndControllerPerformEffect` under the [effect execution](#effect-execution) list
 
-### Other Zone Movement
+### Hand to Zone Movement
 
 | Name                                 | Args                | Target | Filter | Description                                                                                                            |
 | ------------------------------------ | ------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------- |
 | `Discard`                            | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand (to cemetery)<br>Filter may be omitted                                     |
 | `DiscardToBottomDeck`                | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand to bottom of deck<br>Filter may be omitted                                 |
+| `DiscardHand`                        |                     | ❌      | ❌      | Discard entire player's hand                                                                                           |
+| `HandToField`                        | `amount`, `filter`¹ | ❌      | ❌²     | Place selected cards from hand onto field, ignoring costs<br>Filter may be omitted                                     |
 | `DiscardFromOpponentHand`            | `amount`            | ❌      | ❌      | View the opponent's hand and discard specified amount of cards from their hand                                         |
+
+¹ The min/max target amount should be included in the `amount` and not the `filter`
+² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
+
+### Cemetery to Zone Movement
+
+| Name                                 | Args                | Target | Filter | Description                                                                                                            |
+| ------------------------------------ | ------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------- |
 | `Salvage`                            | `amount`, `filter`¹ | ❌      | ❌²     | Add X cards from cemetery to hand                                                                                      |
 | `CemeteryToField`                    | `amount`, `filter`¹ | ❌      | ❌²     | Place X cards from cemetery onto the field                                                                             |
 | `CemeteryToField`                    |                     | ✅      | ❌      | Only supports target mode `TriggerCard`<br>Places the card that triggered this effect from the cemetery onto the field |
@@ -56,17 +66,19 @@ See also:
 ## Stat Effects
 Effects that handle card stats, such as attack and defense. This includes a card's engaged/reserved (tapped/untapped) status.
 
-| Name                | Args                                     | Target | Filter | Description                                                       |
-| ------------------- | ---------------------------------------- | ------ | ------ | ----------------------------------------------------------------- |
-| `DealDamage`        | `amount`                                 | ✅     | ✅     | Deals X damage to card or leader                                  |
-| `DealDamageDivided` | `amount`                                 | ❌     | ✅¹    | Deals X damage between specified number of target cards           |
-| `DrawThenDamage`    | `amount` (to draw), `amount` (to damage) | ✅     | ✅     | Target a card, draw a card, and then deal damage to targeted card |
-| `GiveStat`          | `stat`, `amount`                         | ✅     | ✅     | Gives X stat increase to target card or leader                    |
-| `SetStat`           | `stat`, `amount`                         | ✅     | ✅     | Directly sets X stat to Y                                         |
-| `EngageCard`        |                                          | ✅     | ✅     | Engages (taps) target card                                        |
-| `ReserveCard`       |                                          | ✅     | ✅     | Reserves (untaps) target card                                     |
+| Name                       | Args                                     | Target | Filter | Description                                                       |
+| -------------------------- | ---------------------------------------- | ------ | ------ | ----------------------------------------------------------------- |
+| `DealDamage`               | `amount`                                 | ✅      | ✅      | Deals X damage to card or leader                                  |
+| `DealDamageDivided`        | `amount`                                 | ❌      | ✅¹     | Deals X damage between specified number of target cards           |
+| `DrawThenDamage`           | `amount` (to draw), `amount` (to damage) | ✅      | ✅      | Target a card, draw a card, and then deal damage to targeted card |
+| `GiveStat`                 | `stat`, `amount`                         | ✅      | ✅      | Gives X stat increase to target card or leader                    |
+| `GiveStatEndOfTurn`        | `stat`, `amount`                         | ✅²     | ✅      | Gives X stat increase to target card until end of turn            |
+| `SetStat`                  | `stat`, `amount`                         | ✅      | ✅      | Directly sets X stat to Y                                         |
+| `EngageCard`               |                                          | ✅      | ✅      | Engages (taps) target card                                        |
+| `ReserveCard`<br>`Refresh` |                                          | ✅      | ✅      | Reserves (untaps) target card                                     |
 
 ¹ Explicit number of targets as a min/max in the `filter` is required
+² Does not support targeting leaders
 
 ## Keyword Effects
 Effects that handle card keywords
@@ -100,17 +112,18 @@ Effects that handle creating tokens
 - `AllPlayerCards` will target all tokens (on the field) that were summoned by this effect
 - `TargetPlayerCard` has the player choose a target(s) only from the summoned tokens (on the field)
 
-## Effect Execution
-Effects that handle unique effect execution, such as performing multiple effects in order or choosing from a list
+## Sequencing Effects
+Effects that handle unique effect sequencing execution, such as performing multiple effects in order or choosing from a list
 
-| Name                                | Args           | Target | Filter | Description                                                                                         |
-| ----------------------------------- | -------------- | ------ | ------ | --------------------------------------------------------------------------------------------------- |
-| `DestroyAndControllerPerformEffect` | `effectName[]` | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`       |
-| `Sequence`                          | `effectName[]` | ❌      | ❌      | Performs all given effects in order, max 5                                                          |
-| `TargetForSequence`                 | `effectName[]` | ✅¹     | ✅      | Select target cards, then perform effects as `Sequence` with filters limited to targeted cards      |
-| `ChooseFromList`                    | `effectName[]` | ❌      | ❌      | Player chooses 1 effect from the given list, max 5                                                  |
-| `OpponentPerformEffect`             | `effectName`   | ✅      | ✅      | Opponent performs the given effect                                                                  |
-| `PerformAsEachTarget`               | `effectName`   | ✅      | ✅      | Perform the given effect once for each target card, maintaining the effect's target mode and filter |
+| Name                                | Args                     | Target | Filter | Description                                                                                         |
+| ----------------------------------- | ------------------------ | ------ | ------ | --------------------------------------------------------------------------------------------------- |
+| `DestroyAndControllerPerformEffect` | `effectName[]`           | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`       |
+| `Sequence`                          | `effectName[]`           | ❌      | ❌      | Performs all given effects in order, max 5                                                          |
+| `TargetForSequence`                 | `effectName[]`           | ✅¹     | ✅      | Select target cards, then perform effects as `Sequence` with filters limited to targeted cards      |
+| `ChooseFromList`                    | `effectName[]`           | ❌      | ❌      | Player chooses 1 effect from the given list, max 5                                                  |
+| `ChooseAmountFromList`              | `amount`, `effectName[]` | ❌      | ❌      | Player chooses X amount of effects from the given list, max 5                                       |
+| `OpponentPerformEffect`             | `effectName`             | ✅      | ✅      | Opponent performs the given effect                                                                  |
+| `PerformAsEachTarget`               | `effectName`             | ✅      | ✅      | Perform the given effect once for each target card, maintaining the effect's target mode and filter |
 
 ¹ The effects are performed as normal, with the `filter` of the effects updated to only accept the targeted cards. For example:
 - `AllPlayerCards` will perform the effect on all targeted cards (on the field), ignoring all other cards on the field

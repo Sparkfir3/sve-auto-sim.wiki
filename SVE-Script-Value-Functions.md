@@ -19,28 +19,38 @@ To perform nested value functions, either `n` value can be replaced with another
 ## Dynamic Number Values
 The following can be used as `<n1>`  or `<n2>` in place of a constant `int` to return a dynamic value.
 
-| Syntax        | Returns                                                             | Example                                          |
-| ------------- | ------------------------------------------------------------------- | ------------------------------------------------ |
-| `f(<filter>)` | Count of cards on <u>F</u>ield<br>with filter `<filter>`            | `f(FE)`<br>Number of Evolved Followers on field  |
-| `x(<filter>)` | Count of cards in E<u>X</u> area with filter `<filter>`             | `x(KS)`<br>Number of spell tokens in EX area<br> |
-| `y(<filter>)` | Count of cards in cemeter<u>y</u> with filter `<filter>`            | `y(F)`<br>Number of Followers in cemetery        |
-| `p(<filter>)` | Count of cards on O<u>p</u>ponent's Field<br>with filter `<filter>` | `p(A)`<br>Number of Amulets on opponent's field  |
-| `C`           | <u>C</u>ombo (number of cards played this turn)                     |                                                  |
-| `H`           | Number of cards in <u>h</u>and                                      |                                                  |
-| `A`           | This card's <u>A</u>ttack                                           |                                                  |
-| `D`           | This card's <u>D</u>efense                                          |                                                  |
-| `L`           | <u>L</u>eader's defense                                             |                                                  |
+| Syntax                              | Returns                                                  | Example                                          |
+| ----------------------------------- | -------------------------------------------------------- | ------------------------------------------------ |
+| `f(<filter>)`                       | Count of cards on <u>F</u>ield<br>with filter            | `f(FE)`<br>Number of Evolved Followers on field  |
+| `x(<filter>)`                       | Count of cards in E<u>X</u> area with filter             | `x(KS)`<br>Number of spell tokens in EX area<br> |
+| `y(<filter>)`                       | Count of cards in cemeter<u>y</u> with filter            | `y(F)`<br>Number of Followers in cemetery        |
+| `p(<filter>)`                       | Count of cards on O<u>p</u>ponent's Field<br>with filter | `p(A)`<br>Number of Amulets on opponent's field  |
+| `C`                                 | <u>C</u>ombo (number of cards played this turn)          |                                                  |
+| `H`                                 | Number of cards in <u>h</u>and                           |                                                  |
+| `H(<filter>)`                       | Number of cards in <u>h</u>and with filter               | `H(F)`<br>Number of followers in hand            |
+| `A`                                 | This card's <u>A</u>ttack                                |                                                  |
+| `D`                                 | This card's <u>D</u>efense                               |                                                  |
+| `L`                                 | <u>L</u>eader's defense                                  |                                                  |
+| `#(<stat>)`<br>`#(<stat>,<filter>)` | Additional player stats and info with optional filter    | See below                                        |
+
+### Additional Player Stats
+The `#(<stat>)` number value is used to access infrequently used stats and info about the player. `<stat>` is the name of the stat to fetch, with an optional `<filter>` to apply to the given stat.
+
+| Stat Name   | Description                         | Example                                                     |
+| ----------- | ----------------------------------- | ----------------------------------------------------------- |
+| `destroyed` | Number of cards destroyed this turn | `#(destroyed,F)`<br>Number of followers destroyed this turn |
 
 ## Conditional Functions
 Conditional functions are case-sensitive. If the conditional function is met, returns `<n2>` instead of `<n1>`. If `<n2>` is not provided and the condition is met, `<n2>` defaults to a value of 1.
 
 | Syntax | Function                  | Example                                                           |
 | ------ | ------------------------- | ----------------------------------------------------------------- |
-| `c(X)` | <u>C</u>ombo (X)          | `1c(3)4`<br>1, or if Combo (3), then 4.                           |
-| `s(X)` | <u>S</u>pellchain (X)     | `1s(3)4`<br>1, or if Spellchain (3), then 4.                      |
-| `o`    | <u>O</u>verflow           | `1o4`<br>1, or if Overflow is active, then 4.                     |
-| `n(X)` | <u>N</u>ecrocharge (X)    | `1n(10)4`<br>1, or if Necrocharge (10), then 4.                   |
-| `g`    | San<u>g</u>uine           | `1g4`<br>1, or if Sanguine is active, then 4.                     |
+| `c(X)` | <u>C</u>ombo (X)          | `1c(3)4`<br>1, or if Combo (3), then 4                            |
+| `s(X)` | <u>S</u>pellchain (X)     | `1s(3)4`<br>1, or if Spellchain (3), then 4                       |
+| `o`    | <u>O</u>verflow           | `1o4`<br>1, or if Overflow is active, then 4                      |
+| `n(X)` | <u>N</u>ecrocharge (X)    | `1n(10)4`<br>1, or if Necrocharge (10), then 4                    |
+| `g`    | San<u>g</u>uine           | `1g4`<br>1, or if Sanguine is active, then 4                      |
+| `t`    | Is <u>T</u>urn Player     | `0t1`<br>0, or if it is the player's turn, then 1                 |
 | `?`    | Conditional (IF Function) | `1?(f(F))4`<br>1, or if there is a Follower on your field, then 4 |
 
 ## Arithmetic Functions
