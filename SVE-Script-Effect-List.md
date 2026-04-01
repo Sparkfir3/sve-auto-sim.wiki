@@ -5,15 +5,16 @@ Effects that handle moving a card from one zone to another
 
 ### Deck to Zone
 
-| Name                   | Args                                     | Target | Filter | Description                                                                           |
-| ---------------------- | ---------------------------------------- | ------ | ------ | ------------------------------------------------------------------------------------- |
-| `Draw` / `DrawCard`    | `amount`                                 | ✅      | ❌      | Target player draws X cards                                                           |
-| `DrawThenDamage`       | `amount` (to draw), `amount` (to damage) | ✅      | ✅      | Target a card, draw X cards, then deal damage Y to targeted card                      |
-| `RedrawHand`           | `amount`                                 | ❌      | ❌      | Send all cards in hand to deck, shuffle, then draw X cards                            |
-| `TopDeckToEx`          | `amount`                                 | ❌      | ❌      | Send top card of player's deck to the EX area                                         |
-| `TopDeckToExAndTarget` | `amount`, `effectName[]`                 | ❌      | ❌      | Send top card of player's deck to the EX area and perform given effects as `Sequence` |
-| `Search`               | `amount`, `filter`, `searchAction`¹      | ❌      | ❌²     | Search X cards from deck, and send them to specified zone                             |
-| `Mill`                 | `amount`                                 | ✅      | ❌      | Target player sends X cards from top deck to cemetery                                 |
+| Name                   | Args                                                | Target | Filter | Description                                                                                                              |
+| ---------------------- | --------------------------------------------------- | ------ | ------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `DrawThenDamage`       | `amount` (to draw), `amount` (to damage)            | ✅     | ✅     | Target a card, draw X cards, then deal damage Y to targeted card                                                         |
+| `Draw` / `DrawCard`    | `amount`                                            | ✅     | ❌     | Target player draws X cards                                                                                              |
+| `Mill`                 | `amount`                                            | ✅     | ❌     | Target player sends X cards from top deck to cemetery                                                                    |
+| `RedrawHand`           | `amount`                                            | ❌     | ❌     | Send all cards in hand to deck, shuffle, then draw X cards                                                               |
+| `Search`               | `amount`, `filter`, `searchAction`¹                 | ❌     | ❌²    | Search X cards from deck, and send them to specified zone                                                                |
+| `SearchAndTarget`      | `amount`, `filter`, `searchAction`¹, `effectName[]` | ❌     | ❌²    | Search X cards from deck, and send them to specified zone, then perform the given effects on target card (if applicable) |
+| `TopDeckToEx`          | `amount`                                            | ❌     | ❌     | Send top card of player's deck to the EX area                                                                            |
+| `TopDeckToExAndTarget` | `amount`, `effectName[]`                            | ❌     | ❌     | Send top card of player's deck to the EX area and perform given effects as `Sequence`                                    |
 
 ¹ The min/max target amount should be included in the `amount` and not the `filter`
 ² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
@@ -23,29 +24,31 @@ See also:
 
 ### Field/EX Area to Zone
 
-| Name                 | Args           | Target | Filter | Description                                                                           |
-| -------------------- | -------------- | ------ | ------ | ------------------------------------------------------------------------------------- |
-| `ReturnToHand`       |                | ✅      | ✅      | Returns target card to owner's hand                                                   |
-| `TopDeck`            |                | ✅      | ✅      | Returns target card to top of owner's deck                                            |
-| `BottomDeck`         |                | ✅      | ✅      | Returns target card to bottom of owner's deck                                         |
-| `TopOrBottomDeck`    |                | ✅      | ✅      | Player chooses to put target card to the top or bottom of it's owner's deck           |
-| `DestroyCard`        |                | ✅      | ✅      | Destroys target card (send to cemetery)                                               |
-| `Banish`             |                | ✅      | ✅      | Banishes target card                                                                  |
-| `SendToExArea`       |                | ✅      | ✅      | Send target card to EX area                                                           |
-| `ExToFieldAndTarget` | `effectName[]` | ✅      | ✅      | Send target card from EX area to field, then perform the given effects on target card |
+| Name                    | Args           | Target | Filter | Description                                                                           |
+| ----------------------- | -------------- | ------ | ------ | ------------------------------------------------------------------------------------- |
+| `Banish`                |                | ✅     | ✅     | Banishes target card                                                                  |
+| `BottomDeck`            |                | ✅     | ✅     | Returns target card to bottom of owner's deck                                         |
+| `Destroy`               |                | ✅     | ✅     | Destroys target card (send to cemetery)                                               |
+| `PutExToFieldAndTarget` | `effectName[]` | ✅     | ✅     | Send target card from EX area to field, then perform the given effects on target card |
+| `ReturnToHand`          |                | ✅     | ✅     | Returns target card to owner's hand                                                   |
+| `SendToCemetery`        |                | ✅     | ✅     | Sends target card to cemetery (but not marked destroyed)                              |
+| `SendToExArea`          |                | ✅     | ✅     | Send target card to EX area                                                           |
+| `TopDeck`               |                | ✅     | ✅     | Returns target card to top of owner's deck                                            |
+| `TopOrBottomDeck`       |                | ✅     | ✅     | Player chooses to put target card to the top or bottom of it's owner's deck           |
 
 See also:
 - `DestroyAndControllerPerformEffect` under the [effect execution](#effect-execution) list
 
 ### Hand to Zone Movement
 
-| Name                                 | Args                | Target | Filter | Description                                                                                                            |
-| ------------------------------------ | ------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `Discard`                            | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand (to cemetery)<br>Filter may be omitted                                     |
-| `DiscardToBottomDeck`                | `amount`, `filter`¹ | ❌      | ❌²     | Discard specified amount of cards from hand to bottom of deck<br>Filter may be omitted                                 |
-| `DiscardHand`                        |                     | ❌      | ❌      | Discard entire player's hand                                                                                           |
-| `HandToField`                        | `amount`, `filter`¹ | ❌      | ❌²     | Place selected cards from hand onto field, ignoring costs<br>Filter may be omitted                                     |
-| `DiscardFromOpponentHand`            | `amount`            | ❌      | ❌      | View the opponent's hand and discard specified amount of cards from their hand                                         |
+| Name                      | Args                | Target | Filter | Description                                                                            |
+| ------------------------- | ------------------- | ------ | ------ | -------------------------------------------------------------------------------------- |
+| `DiscardHand`             |                     | ✅     | ❌     | Discard entire target player's hand                                                    |
+| `DiscardRandomCard`       | `amount`            | ✅     | ❌     | Discard a random card(s) from target player's hand                                     |
+| `Discard`                 | `amount`, `filter`¹ | ❌     | ❌²    | Discard specified amount of cards from hand (to cemetery)<br>Filter may be omitted     |
+| `DiscardFromOpponentHand` | `amount`            | ❌     | ❌     | View the opponent's hand and discard specified amount of cards from their hand         |
+| `DiscardToBottomDeck`     | `amount`, `filter`¹ | ❌     | ❌²    | Discard specified amount of cards from hand to bottom of deck<br>Filter may be omitted |
+| `HandToField`             | `amount`, `filter`¹ | ❌     | ❌²    | Place selected cards from hand onto field, ignoring costs<br>Filter may be omitted     |
 
 ¹ The min/max target amount should be included in the `amount` and not the `filter`
 ² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
@@ -54,9 +57,9 @@ See also:
 
 | Name                                 | Args                | Target | Filter | Description                                                                                                            |
 | ------------------------------------ | ------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `Salvage`                            | `amount`, `filter`¹ | ❌      | ❌²     | Add X cards from cemetery to hand                                                                                      |
-| `CemeteryToField`                    | `amount`, `filter`¹ | ❌      | ❌²     | Place X cards from cemetery onto the field                                                                             |
 | `CemeteryToField`                    |                     | ✅      | ❌      | Only supports target mode `TriggerCard`<br>Places the card that triggered this effect from the cemetery onto the field |
+| `CemeteryToField`                    | `amount`, `filter`¹ | ❌      | ❌²     | Place X cards from cemetery onto the field                                                                             |
+| `Salvage`                            | `amount`, `filter`¹ | ❌      | ❌²     | Add X cards from cemetery to hand                                                                                      |
 | `PlaySpellFrom`<br>`Cemetery`        | `filter`            | ❌      | ❌²     | Play target spell from cemetery, using its cost                                                                        |
 | `PlaySpellFrom`<br>`CemeterySetCost` | `filter`, `amount`  | ❌      | ❌²     | Play target spell from cemetery, ignoring its cost and using the given amount instead                                  |
 
@@ -66,16 +69,16 @@ See also:
 ## Stat Effects
 Effects that handle card stats, such as attack and defense. This includes a card's engaged/reserved (tapped/untapped) status.
 
-| Name                       | Args                                     | Target | Filter | Description                                                       |
-| -------------------------- | ---------------------------------------- | ------ | ------ | ----------------------------------------------------------------- |
-| `DealDamage`               | `amount`                                 | ✅      | ✅      | Deals X damage to card or leader                                  |
-| `DealDamageDivided`        | `amount`                                 | ❌      | ✅¹     | Deals X damage between specified number of target cards           |
-| `DrawThenDamage`           | `amount` (to draw), `amount` (to damage) | ✅      | ✅      | Target a card, draw a card, and then deal damage to targeted card |
-| `GiveStat`                 | `stat`, `amount`                         | ✅      | ✅      | Gives X stat increase to target card or leader                    |
-| `GiveStatEndOfTurn`        | `stat`, `amount`                         | ✅²     | ✅      | Gives X stat increase to target card until end of turn            |
-| `SetStat`                  | `stat`, `amount`                         | ✅      | ✅      | Directly sets X stat to Y                                         |
-| `EngageCard`               |                                          | ✅      | ✅      | Engages (taps) target card                                        |
-| `ReserveCard`<br>`Refresh` |                                          | ✅      | ✅      | Reserves (untaps) target card                                     |
+| Name                         | Args                                     | Target | Filter | Description                                                       |
+| ---------------------------- | ---------------------------------------- | ------ | ------ | ----------------------------------------------------------------- |
+| `DealDamage`                 | `amount`                                 | ✅     | ✅     | Deals X damage to card or leader                                  |
+| `DrawThenDamage`             | `amount` (to draw), `amount` (to damage) | ✅     | ✅     | Target a card, draw a card, and then deal damage to targeted card |
+| `EngageCard`                 |                                          | ✅     | ✅     | Engages (taps) target card                                        |
+| `GiveStat`                   | `stat`, `amount`                         | ✅     | ✅     | Gives X stat increase to target card or leader                    |
+| `GiveStatEndOfTurn`          | `stat`, `amount`                         | ✅²    | ✅     | Gives X stat increase to target card until end of turn            |
+| `ReserveCard` /<br>`Refresh` |                                          | ✅     | ✅     | Reserves (untaps) target card                                     |
+| `SetStat`                    | `stat`, `amount`                         | ✅     | ✅     | Directly sets X stat to Y                                         |
+| `DealDamageDivided`          | `amount`                                 | ❌     | ✅¹    | Deals X damage between specified number of target cards           |
 
 ¹ Explicit number of targets as a min/max in the `filter` is required
 ² Does not support targeting leaders
@@ -83,19 +86,20 @@ Effects that handle card stats, such as attack and defense. This includes a card
 ## Keyword Effects
 Effects that handle card keywords
 
-| Name                   | Args      | Target | Filter | Description                               |
-| ---------------------- | --------- | ------ | ------ | ----------------------------------------- |
-| `GiveKeyword`          | `keyword` | ✅     | ✅     | Gives X keyword to card                   |
-| `GiveKeywordEndOfTurn` | `keyword` | ✅     | ✅     | Gives X keyword to card until end of turn |
+| Name                       | Args      | Target | Filter | Description                                                                 |
+| -------------------------- | --------- | ------ | ------ | --------------------------------------------------------------------------- |
+| `GiveKeyword`              | `keyword` | ✅      | ✅      | Gives X keyword to card                                                     |
+| `GiveKeywordEndOfTurn`     | `keyword` | ✅      | ✅      | Gives X keyword to card until end of turn                                   |
+| `GiveKeywordEndOfNextTurn` | `keyword` | ✅      | ✅      | Gives X keyword to card until end of the next turn (opposing player's turn) |
 
 ## Counter Effects
 Effects that handle counters
 
 | Name            | Args                | Target | Filter | Description                                                                                   |
 | --------------- | ------------------- | ------ | ------ | --------------------------------------------------------------------------------------------- |
-| `GiveCounter`   | `counter`, `amount` | ✅      | ✅      | Give X number of Y counters to card                                                           |
-| `RemoveCounter` | `counter`, `amount` | ✅      | ✅      | Remove X number of Y counters to card<br>If `amount` is not given, removes all counters       |
-| `MoveCounters`  | `counter`, `amount` | ✅¹     | ✅      | Move X counters from this card to target card<br>If `amount` is not given, moves all counters |
+| `GiveCounter`   | `counter`, `amount` | ✅     | ✅     | Give X number of Y counters to card                                                           |
+| `MoveCounters`  | `counter`, `amount` | ✅¹    | ✅     | Move X counters from this card to target card<br>If `amount` is not given, moves all counters |
+| `RemoveCounter` | `counter`, `amount` | ✅     | ✅     | Remove X number of Y counters to card<br>If `amount` is not given, removes all counters       |
 
 ¹ Only supports target mode `TargetPlayerCard`, and any min/max target count in the filter will be ignored
 
@@ -104,9 +108,9 @@ Effects that handle creating tokens
 
 | Name                   | Args                                                 | Target | Filter | Description                                                                                           |
 | ---------------------- | ---------------------------------------------------- | ------ | ------ | ----------------------------------------------------------------------------------------------------- |
-| `SummonToken`          | `tokenName`, `tokenOption`, `amount`                 | ❌      | ❌      | Summon token(s) with given arguments                                                                  |
-| `SummonTokenAndTarget` | `tokenName`, `tokenOption`, `amount`, `effectName[]` | ❌      | ❌      | Summon token(s) with given arguments, then perform the given effects on the summoned tokens in order¹ |
-| `Transform`            | `tokenName`                                          | ✅      | ✅      | Transform target card into specified token                                                            |
+| `Transform`            | `tokenName`                                          | ✅     | ✅     | Transform target card into specified token                                                            |
+| `SummonToken`          | `tokenName`, `tokenOption`, `amount`                 | ❌     | ❌     | Summon token(s) with given arguments                                                                  |
+| `SummonTokenAndTarget` | `tokenName`, `tokenOption`, `amount`, `effectName[]` | ❌     | ❌     | Summon token(s) with given arguments, then perform the given effects on the summoned tokens in order¹ |
 
 ¹ The effects are performed as normal, with the `filter` of the effect updated to only accept the summoned tokens. For example:
 - `AllPlayerCards` will target all tokens (on the field) that were summoned by this effect
@@ -115,27 +119,39 @@ Effects that handle creating tokens
 ## Sequencing Effects
 Effects that handle unique effect sequencing execution, such as performing multiple effects in order or choosing from a list
 
-| Name                                | Args                     | Target | Filter | Description                                                                                         |
-| ----------------------------------- | ------------------------ | ------ | ------ | --------------------------------------------------------------------------------------------------- |
-| `DestroyAndControllerPerformEffect` | `effectName[]`           | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`       |
-| `Sequence`                          | `effectName[]`           | ❌      | ❌      | Performs all given effects in order, max 5                                                          |
-| `TargetForSequence`                 | `effectName[]`           | ✅¹     | ✅      | Select target cards, then perform effects as `Sequence` with filters limited to targeted cards      |
-| `ChooseFromList`                    | `effectName[]`           | ❌      | ❌      | Player chooses 1 effect from the given list, max 5                                                  |
-| `ChooseAmountFromList`              | `amount`, `effectName[]` | ❌      | ❌      | Player chooses X amount of effects from the given list, max 5                                       |
-| `OpponentPerformEffect`             | `effectName`             | ✅      | ✅      | Opponent performs the given effect                                                                  |
-| `PerformAsEachTarget`               | `effectName`             | ✅      | ✅      | Perform the given effect once for each target card, maintaining the effect's target mode and filter |
+### Ordered Sequence
+
+| Name                                | Args                     | Target | Filter | Description                                                                                                                                   |
+| ----------------------------------- | ------------------------ | ------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DestroyAndControllerPerformEffect` | `effectName[]`           | ✅      | ✅      | Destroy target card, and the controller of that card performs the given effects as `Sequence`                                                 |
+| `OpponentPerformEffect`             | `effectName`             | ✅      | ✅      | Opponent performs the given effect                                                                                                            |
+| `PerformAsEachTarget`               | `effectName`             | ✅      | ✅      | Perform the given effect once for each target card, maintaining the effect's target mode and filter                                           |
+| `PerformWithTargetAmount`           | `amount`, `effectName[]` | ✅      | ✅      | Select target card, use that card to calculate `amount`, then perform effects as `Sequence`, overriding any `amount` field with the new value |
+| `TargetForSequence`                 | `effectName[]`           | ✅¹     | ✅      | Select target cards, then perform effects as `Sequence` with filters limited to targeted cards                                                |
+| `TargetForSequenceWithTargetAmount` | `effectName[]`           | ✅¹     | ✅      | Combination of `TargetForSequence` and `PerformWithTargetAmount`                                                                              |
+| `Sequence`                          | `effectName[]`           | ❌      | ❌      | Performs all given effects in order, max 5                                                                                                    |
 
 ¹ The effects are performed as normal, with the `filter` of the effects updated to only accept the targeted cards. For example:
 - `AllPlayerCards` will perform the effect on all targeted cards (on the field), ignoring all other cards on the field
 - `TargetPlayerCard` has the player choose another target(s) out of the original targeted cards (on the field)
 
+### Choose From List
+
+| Name                   | Args                     | Target | Filter | Description                                                   |
+| ---------------------- | ------------------------ | ------ | ------ | ------------------------------------------------------------- |
+| `ChooseAmountFromList` | `amount`, `effectName[]` | ❌     | ❌     | Player chooses X amount of effects from the given list, max 5 |
+| `ChooseFromList`       | `effectName[]`           | ❌     | ❌     | Player chooses 1 effect from the given list, max 5            |
+
 ## Other Effects
 
-| Name        | Args                           | Target | Filter | Description                                                          |
-| ----------- | ------------------------------ | ------ | ------ | -------------------------------------------------------------------- |
-| `Evolve`    |                                | ✅      | ✅      | Evolves target card, as long as a valid target is in the Evolve Deck |
-| `CheckTop`  | `amount`, `cardCheckActions[]` | ❌      | ❌      | See [Check Top Deck](#check-top-deck) section                        |
-| `ExtraTurn` |                                | ❌      | ❌      | Take an extra turn after this one                                    |
+| Name                     | Args                           | Target | Filter | Description                                                                         |
+| ------------------------ | ------------------------------ | ------ | ------ | ----------------------------------------------------------------------------------- |
+| `Evolve`                 |                                | ✅     | ✅     | Evolves target card, as long as a valid target is in the Evolve Deck                |
+| `GiveTrait`              | `trait`                        | ✅     | ✅     | See [Complex Effect][Complex Effect] page                                           |
+| `CheckTop`               | `amount`, `cardCheckActions[]` | ❌     | ❌     | See [Check Top Deck](#check-top-deck) section                                       |
+| `ComplexEffect`          | `function`                     | ❌     | ❌     | Perform complex effect using custom language logic<br>Detailed write up coming soon |
+| `ExtraTurn`              |                                | ❌     | ❌     | Take an extra turn after this one                                                   |
+| `FlipEvolveDeckFaceDown` | `filter`                       | ❌     | ❌     | Flips all face up cards (matching filter, if given) in evolve deck to face down     |
 
 ### Check Top Deck
 The `CheckTop` effect and its unique argument, `cardCheckActions[]`, is used to perform actions from the top of the deck, such as scrying or milling. A maximum of 3 check actions can be provided.
@@ -197,8 +213,8 @@ Modify cost abilities (using the `ModifiedCost` trigger) also have a separate li
 
 | Name            | Args     | Has Target | Has Filter | Description                                                                                                                                                                                                          |
 | --------------- | -------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ReducedCost`   | `amount` | ❌          | ❌          | Reduces the base play point cost by the given amount<br>Negative reduce amount (increased cost) is not supported<br>Final cost will be clamped to 0 or higher                                                        |
-| `AlternateCost` |          | ❌          | ❌          | Defines that the card has an alternate cost that can be used instead of their normal play point cost<br>The specific alt cost must be defined as a cost in the ability definition (outside of the effect definition) |
+| `AlternateCost` |          | ❌         | ❌         | Defines that the card has an alternate cost that can be used instead of their normal play point cost<br>The specific alt cost must be defined as a cost in the ability definition (outside of the effect definition) |
+| `ReducedCost`   | `amount` | ❌         | ❌         | Reduces the base play point cost by the given amount<br>Negative reduce amount (increased cost) is not supported<br>Final cost will be clamped to 0 or higher                                                        |
 
 Modified costs only apply to cards played from hand or the EX area
 
@@ -206,21 +222,23 @@ Modified costs only apply to cards played from hand or the EX area
 
 # List of Effect Arguments
 
-| Name                 | Type                               | Notes                                                                                                                                                                |
-| -------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `amount`             | [Value Function][Value Function]   |                                                                                                                                                                      |
-| `keyword`            | [Keyword][Keywords]                |                                                                                                                                                                      |
-| `counter`            | Counter                            |                                                                                                                                                                      |
-| `stat`               | Enum                               | - `Attack` or `Atk`<br>- `Defense` or `Def`<br>- `AttackDefense` or `AtkDef`<br>- `EvolveCost`<br>- `Cost`<br>- `MaxPlayPoints` or `MaxPP`<br>- `PlayPoints` or `PP` |
-| `filter`             | [Filter Function][Filter Function] | Only applicable when used as an arg and *not* a target modifier (when inside parentheses, and not after the `to` keyword)                                            |
-| `tokenName`          | String                             | Must surround in quotes if the name contains a comma                                                                                                                 |
-| `tokenOption`        | Enum                               | - `Field`<br>- `ExArea`<br>- `FieldOverflowToEx`<br>- `ChooseForEachFieldOrEx`                                                                                       |
-| `searchAction`       | Enum                               | - `Hand`<br>- `Cemetery`<br>- `Field`                                                                                                                                |
-| `cardCheckActions[]` | List of Actions                    | See [Check Top Deck](#check-top-deck) section<br>Minimum of 1, maximum of 3                                                                                          |
-| `effectName`         | String                             | The defined `name` of an ability on this card                                                                                                                        |
-| `effectName[]`       | List of Strings                    | List of strings, each one being the defined `name` of an ability, separated by commas. Quotation marks optional.<br>Minimum of 1, maximum of 5                       |
-| `passiveDuration`    | Enum                               | - `WhileOnField`<br>- `OpponentTurn`                                                                                                                                 |
+| Name                 | Type                               | Notes                                                                                                                                                                                           |
+| -------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `amount`             | [Value Function][Value Function]   |                                                                                                                                                                                                 |
+| `cardCheckActions[]` | List of Actions                    | See [Check Top Deck](#check-top-deck) section<br>Minimum of 1, maximum of 3                                                                                                                     |
+| `counter`            | Counter                            |                                                                                                                                                                                                 |
+| `effectName`         | String                             | The defined `name` of an ability on this card                                                                                                                                                   |
+| `effectName[]`       | List of Strings                    | List of strings, each one being the defined `name` of an ability, separated by commas. Quotation marks optional.<br>Minimum of 1, maximum of 5                                                  |
+| `filter`             | [Filter Function][Filter Function] | Only applicable when used as an arg and *not* a target modifier (when inside parentheses, and not after the `to` keyword)                                                                       |
+| `keyword`            | [Keyword][Keywords]                |                                                                                                                                                                                                 |
+| `passiveDuration`    | Enum                               | - `WhileOnField`<br>- `OpponentTurn`                                                                                                                                                            |
+| `searchAction`       | Enum                               | - `Hand`<br>- `Cemetery`<br>- `Field`<br>- `ExArea`                                                                                                                                             |
+| `stat`               | Enum                               | - `Attack` or `Atk`<br>- `Defense` or `Def`<br>- `AttackDefense` or `AtkDef`<br>- `EvolveCost`<br>- `Cost`<br>- `MaxPlayPoints` or `MaxPP`<br>- `PlayPoints` or `PP`<br>- `EvolvePoint` or `EP` |
+| `tokenName`          | String                             | Must surround in quotes if the name contains a comma                                                                                                                                            |
+| `tokenOption`        | Enum                               | - `Field`<br>- `ExArea`<br>- `FieldOverflowToEx`<br>- `ChooseForEachFieldOrEx`                                                                                                                  |
+| `trait`              | String                             | Name of a card trait. Case-sensitive                                                                                                                                                            |
 
 [Filter Function]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Filter-Functions
 [Keywords]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Keywords-Counters
 [Value Function]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Value-Functions
+[Complex Effect]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Effect-Complex-Effect

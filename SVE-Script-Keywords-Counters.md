@@ -20,9 +20,12 @@ The following are uSVE internal "keywords" used to handle certain passive effect
 | `IgnoreWard`                                    | This card ignores ward                                                                           |
 | `PutOnFieldEngaged`                             | This card is put onto the field engaged                                                          |
 | `CannotAttack`                                  | This card cannot attack                                                                          |
+| `CannotAttackLeaders`                           | This card cannot attack leaders                                                                  |
 | `CannotDealDamage`                              | This card cannot deal damage                                                                     |
 | `UseDefAsAtk`                                   | This card deals damage equal to its defense instead of its attack                                |
 | `DoesNotTakeCombatDamage`                       | This card does not take combat damage                                                            |
+| `DoesNotTakeDamage`                             | This card does not take damage                                                                   |
+| `CannotDestroyByAbilities`                      | This card cannot be destroyed by abilities (the `Destroy` effect)                                |
 | `RuneFollowersForSpellchain`                    | While this card is on the field, Runecraft followers in your cemetery are counted for Spellchain |
 | `Plus1Damage`<br>`Plus2Damage`<br>`Plus4Damage` | This follower deals X more combat damage<br>(separate from an attack stat buff)                  |
 | `DamageReduction1`                              | This follower takes 1 less damage from combat                                                    |
@@ -32,3 +35,4 @@ The following are uSVE internal "keywords" used to handle certain passive effect
 List of supported counter names:
 - Stack
 - Spell
+- Prayer

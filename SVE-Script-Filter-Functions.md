@@ -19,6 +19,7 @@ Filter functions are strings used to filter effect targets. A blank filter funct
 | `r(<counter>,`<br>`<amount>)`              | Counte<u>r</u>         | Cards with at least given amount of counter (case-sensitive)<br>If no amount is specified, defaults to 1<br>Example: `r(Stack)` checks for cards with a Stack counter<br>Example: `r(Spell,3)` checks for cards with 3 Spell counters |
 | `c(<class>)`                               | Class                  | "-craft" suffix is optional                                                                                                                                                                                                           |
 | `n(<name>)`                                | Card <u>N</u>ame       | Cards with given name (case-sensitive)                                                                                                                                                                                                |
+| `#(<field>)`                               | Advanced Filter        | See below                                                                                                                                                                                                                             |
 | `i(<int>[])`                               | Instance IDs           | ⚠️ FOR INTERNAL/BACKEND USE ONLY<br>Filters for cards with given instance IDs                                                                                                                                                         |
 
 Special Parameters:
@@ -27,6 +28,15 @@ Special Parameters:
 | ---------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
 | `m(<min>,<max>)` | Min/Max | Specifies a specific minimum and maximum amount of cards that can be targeted.<br>Default is a min and max of 1 |
 | `!`              | Inverse | Applies an inverse/NOT check to the next filter entry<br>Example: `F!E` = Non-evolved Followers                 |
+
+## Advanced Filters
+The `#(<field>)` filter is used to access advanced/infrequently used information about cards.
+
+| Field                    | Description                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `turnsOnField, <amount>` | Number of turns the card has been on the field<br>Supports min/max amount `#(turnsOnField, m(<min>,<max>))` |
+
+Developer's Note: The advanced filter is the "miscellaneous" field, where things that are too infrequently used to get their own letter/function are put.
 
 ## Shortcut Filters
 Shortcuts can be used as shorthand for commonly used filters. All shortcuts start with a `#` symbol.

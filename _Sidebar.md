@@ -4,6 +4,7 @@
     - [Card Declaration](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Card-Declaration)
     - [Abilities](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Abilities)
         - [Effect List](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Effect-List)
+        - [Complex Effect](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Effect-Complex-Effect)
     - [Costs](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Costs)
     - [Keywords & Counters](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Keywords-Counters)
     - [Value Functions](https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Value-Functions)

@@ -19,26 +19,35 @@ To perform nested value functions, either `n` value can be replaced with another
 ## Dynamic Number Values
 The following can be used as `<n1>`  or `<n2>` in place of a constant `int` to return a dynamic value.
 
-| Syntax                              | Returns                                                  | Example                                          |
-| ----------------------------------- | -------------------------------------------------------- | ------------------------------------------------ |
-| `f(<filter>)`                       | Count of cards on <u>F</u>ield<br>with filter            | `f(FE)`<br>Number of Evolved Followers on field  |
-| `x(<filter>)`                       | Count of cards in E<u>X</u> area with filter             | `x(KS)`<br>Number of spell tokens in EX area<br> |
-| `y(<filter>)`                       | Count of cards in cemeter<u>y</u> with filter            | `y(F)`<br>Number of Followers in cemetery        |
-| `p(<filter>)`                       | Count of cards on O<u>p</u>ponent's Field<br>with filter | `p(A)`<br>Number of Amulets on opponent's field  |
-| `C`                                 | <u>C</u>ombo (number of cards played this turn)          |                                                  |
-| `H`                                 | Number of cards in <u>h</u>and                           |                                                  |
-| `H(<filter>)`                       | Number of cards in <u>h</u>and with filter               | `H(F)`<br>Number of followers in hand            |
-| `A`                                 | This card's <u>A</u>ttack                                |                                                  |
-| `D`                                 | This card's <u>D</u>efense                               |                                                  |
-| `L`                                 | <u>L</u>eader's defense                                  |                                                  |
-| `#(<stat>)`<br>`#(<stat>,<filter>)` | Additional player stats and info with optional filter    | See below                                        |
+| Syntax                                | Returns                                                  | Example                                             |
+| ------------------------------------- | -------------------------------------------------------- | --------------------------------------------------- |
+| `f(<filter>)`                         | Count of cards on <u>F</u>ield<br>with filter            | `f(FE)`<br>Number of Evolved Followers on field     |
+| `x(<filter>)`                         | Count of cards in E<u>X</u> area with filter             | `x(KS)`<br>Number of spell tokens in EX area<br>    |
+| `y(<filter>)`                         | Count of cards in cemeter<u>y</u> with filter            | `y(F)`<br>Number of Followers in cemetery           |
+| `p(<filter>)`                         | Count of cards on O<u>p</u>ponent's Field<br>with filter | `p(A)`<br>Number of Amulets on opponent's field     |
+| `C`                                   | <u>C</u>ombo (number of cards played this turn)          |                                                     |
+| `H`                                   | Number of cards in <u>h</u>and                           |                                                     |
+| `H(<filter>)`                         | Number of cards in <u>h</u>and with filter               | `H(F)`<br>Number of followers in hand               |
+| `A`                                   | This card's <u>A</u>ttack                                |                                                     |
+| `D`                                   | This card's <u>D</u>efense                               |                                                     |
+| `P`                                   | This card's <u>P</u>lay Point Cost                       |                                                     |
+| `r(<counterName>)`                    | Amount of specified counte<u>r</u> on this card          | `r(Stack)`<br>Number of Stack counters on this card |
+| `L`                                   | <u>L</u>eader's defense                                  |                                                     |
+| `#(<field>)`<br>`#(<field>,<filter>)` | Advanced values                                          | See below                                           |
 
-### Additional Player Stats
-The `#(<stat>)` number value is used to access infrequently used stats and info about the player. `<stat>` is the name of the stat to fetch, with an optional `<filter>` to apply to the given stat.
+### Advanced Values
+The `#(<stat>)` number value is used to access advanced/infrequently used stats and info about players or cards. `<stat>` is the name of the stat to fetch, with an optional `<filter>` to apply to the given stat.
 
-| Stat Name   | Description                         | Example                                                     |
-| ----------- | ----------------------------------- | ----------------------------------------------------------- |
-| `destroyed` | Number of cards destroyed this turn | `#(destroyed,F)`<br>Number of followers destroyed this turn |
+| Field Name           | Description                                  | Has Filter | Notes                                                                                                                |
+| -------------------- | -------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
+| `destroyed`          | Number of cards destroyed this turn          | ✅          |                                                                                                                      |
+| `discarded`          | Number of cards discarded this turn          | ✅          |                                                                                                                      |
+| `attacked`           | Number of cards that have attacked this turn | ✅          |                                                                                                                      |
+| `evolveDeckFaceUp`   | Number of face up cards in the evolve deck   | ✅          |                                                                                                                      |
+| `evolveDeckFaceDown` | Number of face down cards in the evolve deck | ❌          |                                                                                                                      |
+| `turnsOnField`       | Number of turns this card has been on field  | ❌          | Count starts at 0 (cards placed this turn return `0` until next turn)<br>Cards that are not on the field return `-1` |
+
+Developer's Note: The advanced value function is the "miscellaneous" field, where things that are too infrequently used and/or complex to get their own letter/function are put.
 
 ## Conditional Functions
 Conditional functions are case-sensitive. If the conditional function is met, returns `<n2>` instead of `<n1>`. If `<n2>` is not provided and the condition is met, `<n2>` defaults to a value of 1.
@@ -51,16 +60,19 @@ Conditional functions are case-sensitive. If the conditional function is met, re
 | `n(X)` | <u>N</u>ecrocharge (X)    | `1n(10)4`<br>1, or if Necrocharge (10), then 4                    |
 | `g`    | San<u>g</u>uine           | `1g4`<br>1, or if Sanguine is active, then 4                      |
 | `t`    | Is <u>T</u>urn Player     | `0t1`<br>0, or if it is the player's turn, then 1                 |
+| `~`    | Card Filter               | `1~(EF)5`<br>1, or if this card is an Evolved Follower, then 5    |
 | `?`    | Conditional (IF Function) | `1?(f(F))4`<br>1, or if there is a Follower on your field, then 4 |
 
 ## Arithmetic Functions
 Arithmetic functions apply math to both sides of the value formula to calculate the return value. Boolean functions, such as greater than or less than, return 1 if the comparison is true, and return 0 otherwise.
 
-| Syntax | Function     | Example                                                                                 |
-| ------ | ------------ | --------------------------------------------------------------------------------------- |
-| `+`    | Addition     | `1+H`<br>1 + Number of cards in hand                                                    |
-| `-`    | Subtraction  | `C-1`<br>Combo - 1                                                                      |
-| `>`    | Greater Than | `A>3`<br>If attack is greater than 3, returns `1`, otherwise `0`                        |
-| `<`    | Less Than    | `D<3`<br>If Defense is less than 2, returns `1`, otherwise `0`                          |
-| `\|`   | Boolean OR   | `[A>3] \| [D>3]`<br>If Attack or Defense is greater than 3, returns `1`, otherwise `0`  |
-| `&`    | Boolean AND  | `[A>3] & [D>3]`<br>If Attack and Defense are greater than 3, returns `1`, otherwise `0` |
+| Syntax | Function       | Example                                                                                 |
+| ------ | -------------- | --------------------------------------------------------------------------------------- |
+| `+`    | Addition       | `1+H`<br>1 + Number of cards in hand                                                    |
+| `-`    | Subtraction    | `C-1`<br>Combo - 1                                                                      |
+| `*`    | Multiplication | `H*2`<br>Number of cards in hand * 2                                                    |
+| `=`    | Equals         | `A=2`<br>If Attack is equal to 2, returns `1`, otherwise `0`                            |
+| `>`    | Greater Than   | `A>3`<br>If Attack is greater than 3, returns `1`, otherwise `0`                        |
+| `<`    | Less Than      | `D<3`<br>If Defense is less than 3, returns `1`, otherwise `0`                          |
+| `\|`   | Boolean OR     | `[A>3] \| [D>3]`<br>If Attack or Defense is greater than 3, returns `1`, otherwise `0`  |
+| `&`    | Boolean AND    | `[A>3] & [D>3]`<br>If Attack and Defense are greater than 3, returns `1`, otherwise `0` |
