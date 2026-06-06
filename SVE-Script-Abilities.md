@@ -6,14 +6,15 @@ OR
 ability <trigger> name <name> { <ability parameters> }
 ```
 
-The ability name is optional, and primarily used internally to help differentiate abilities in scripts. However, it can also be used by certain effects (`Sequence` and `ChooseFromList`),
+The ability name is optional, and is primarily used internally to help differentiate abilities in scripts. However, it can also be used by certain effects (`Sequence` and `ChooseFromList`),
 which reference abilities by internal name.
 
-Surrounding the name in quotation marks is optional. If no name is provided, it defaults to the same text as the trigger. It is recommended to give abilities with the same trigger different names, so as to not have multiple abilities with the same name.
+Surrounding the name in quotation marks is optional. If no name is provided, it defaults to the same text as the trigger. Abilities with the same trigger should be given different names.
 
-Note that some effects are defined as special [keywords][Keywords], such as "this card ignores Ward" being implemented as the `IgnoreWard` keyword.
+Note that some effects are defined as special [keywords][Keywords] instead of abilities, such as "this card ignores Ward" being implemented as the `IgnoreWard` keyword.
 
-## Triggers
+---
+# Triggers
 An ability's trigger defines when it activates.
 
 A note about spell cards and triggers: spell cards will execute their first ability listed with the `Spell` trigger, and will not trigger any other abilities automatically (use the `Sequence` effect to have a spell card perform multiple abilities/effects in a row).
@@ -22,21 +23,23 @@ Outside of being the first ability on a spell card, the `Spell` trigger is used 
 
 | Syntax                     | Uses Filter | Description                                                                                                                                                         |
 | -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Fanfare`                  | ❌           | Fanfare                                                                                                                                                             |
-| `LastWords`                | ❌           | Last Words                                                                                                                                                          |
-| `OnLeaveField`             | ❌           | When this card leaves the field                                                                                                                                     |
+| `Fanfare`                  | ❌           |                                                                                                                                                                     |
+| `LastWords`                | ❌           |                                                                                                                                                                     |
+| `OnLeaveField`             | ❌           | When this card leaves the field (to any zone)                                                                                                                       |
 | `OnReturnToHandFromField`  | ❌           | When this card goes from the field to the player's hand                                                                                                             |
-| `OnEvolve`                 | ❌           | On Evolve                                                                                                                                                           |
-| `Strike`                   | ❌           | Strike                                                                                                                                                              |
-| `FollowerStrike`           | ❌           | Follower Strike                                                                                                                                                     |
-| `LeaderStrike`             | ❌           | Leader Strike                                                                                                                                                       |
+| `OnEvolve`                 | ❌           |                                                                                                                                                                     |
+| `OnRace`                   | ❌           |                                                                                                                                                                     |
+| `Strike`                   | ❌           |                                                                                                                                                                     |
+| `FollowerStrike`           | ❌           |                                                                                                                                                                     |
+| `LeaderStrike`             | ❌           |                                                                                                                                                                     |
 | `OnDealCombatDamage`       | ❌           | On deal combat damage                                                                                                                                               |
 | `OnOtherEnterField`        | ✅           | When a card (that is not this card) enters this player's field                                                                                                      |
 | `OnOtherLeaveField`        | ✅           | When a card (that is not this card) leaves this player's field                                                                                                      |
 | `OnOpponentCardLeaveField` | ✅           | When an opponent's card leaves that player's field                                                                                                                  |
 | `OnOtherAttack`            | ✅           | When a card (that is not this card) on the player's field attacks                                                                                                   |
 | `OnOtherEvolve`            | ✅           | When another card on the player's field evolves                                                                                                                     |
-| `OnPlaySpell`              | ❌           |                                                                                                                                                                     |
+| `OnOtherRace`              | ✅           | When another card on the player's field races                                                                                                                       |
+| `OnPlaySpell`              | ✅           |                                                                                                                                                                     |
 | `OnDiscarded`              | ❌           | When this card is discarded (hand to cemetery)                                                                                                                      |
 | `StartMainPhase`           | ❌           | Start of your main phase                                                                                                                                            |
 | `StartOpponentMainPhase`   | ❌           | Start of your opponent's main phase                                                                                                                                 |
@@ -44,21 +47,25 @@ Outside of being the first ability on a spell card, the `Spell` trigger is used 
 | `OnLeaderGainDefense`      | ❌           |                                                                                                                                                                     |
 | `Spell`                    | ❌           | Not triggered automatically. Used for spells and specific effects<br>**NOTE:** Spell cards *always* start with the first ability in the list, regardless of trigger |
 | `Passive`                  | ✅           | Passive Ability, which is always active while this card is on the field<br>Has a unique effect list and functionality                                               |
-| `ModifiedCost`             | ✅           | Defines an alternate or reduced cost that can be used to play this card<br>Has a unique effect list and functionality                                               |
+| `ModifiedCost`             | ❌           | Defines an alternate or reduced cost that can be used to play this card<br>Has a unique effect list and functionality                                               |
 | `Activate`                 | ❌           | Activated Ability                                                                                                                                                   |
 
-## Ability Parameters
+---
+# Ability Parameters
 
 | Syntax                        | Description                                                                                                                     | Notes                                                                                                                                                |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `effect <effect type>;`       | [Effect Definition](#effect-definitions)                                                                                        |                                                                                                                                                      |
 | `cost (cost1), (cost2), ...;` | [Ability Costs][Ability Cost]                                                                                                   |                                                                                                                                                      |
 | `text <text>;`                | Effect Text<br>(Quotation marks optional)                                                                                       | Displayed when:<br>- Performing any effect that has user interaction (targeting, check top deck, etc.)<br>- In the menu for selecting an Act ability |
-| `condition <condition>;`      | Condition that must be met in order to perform the effect. If not met, the effect is skipped/can't be performed.<br>            | `<condition>` is a [value function][Value Function] that is true if the returned number is greater than 0.                                           |
-| `filter <filter>`             | [Filter Function][Filter Function]<br>Used by specific effect triggers to filter which cards can cause this ability to trigger. | Only supported by specific triggers (see [list of triggers](#triggers))                                                                              |
+| `condition <condition>;`¹     | Condition that must be met in order to perform the effect. If not met, the effect is skipped/can't be performed.¹<br>           | `<condition>` is a [value function][Value Function] that is true if the returned number is greater than 0.                                           |
+| `filter <filter>;`            | [Filter Function][Filter Function]<br>Used by specific effect triggers to filter which cards can cause this ability to trigger. | Only supported by specific triggers (see [list of triggers](#triggers))                                                                              |
+
+¹ By default, the condition check is performed when the ability is executed (or is attempted to be executed). To have this condition check be performed when the ability is triggered instead (preventing it from being added to the confirmation timing effect pool), prepend the condition with `<<` (bit shift left).
 
 All parameter lines must end in a semicolon (`;`).
 
+---
 # Effect Definitions
 Effect definitions have the following syntax:
 
@@ -105,7 +112,8 @@ Unless specified otherwise, all target modes only target cards on the field by d
 | `AllLeaders`                 |                                                                                                                                                  |
 | `TriggerCard`                | Card that triggered this effect<br>Used by the `OnOther` family of ability triggers                                                              |
 
-# The "Flow Chart" Analogy
+---
+# A "Flow Chart" Analogy
 A good way to view abilities (and how some effects interact with them) is to view each ability as a flow chart node, or a code function.
 
 An ability's trigger defines when/how that ability is called:
@@ -125,7 +133,8 @@ The other properties of the ability can be viewed as:
 While most nodes on our theoretical-flow-chart will be floating/not connected to anything, some effects will form connections or paths between nodes. For example:
 - The `Sequence` effect will call the given list of nodes/functions in order
 - The `[Action]AndTarget` style of effects call the given list of nodes in order, but modifies the properties of those nodes before calling them
-	- For example, with these effects specifically, the called node's effect's `filter` field (if it has one) is modified, appending a special filter function that only filters for the relevant cards
+	- With these effects, the called node's effect's `filter` field (if it has one) is modified, appending a special filter function that only filters for the relevant cards
+		- This targets the `filter` field in the *effect*, and NOT on the ability/trigger
 - The `PerformAsEachTarget` effect takes a different card and has it call a copy of this card's ability
 
 [Ability Cost]: https://github.com/Sparkfir3/sve-auto-sim/wiki/SVE-Script-Costs

@@ -43,6 +43,7 @@ The `#(<stat>)` number value is used to access advanced/infrequently used stats 
 | `destroyed`          | Number of cards destroyed this turn          | ✅          |                                                                                                                      |
 | `discarded`          | Number of cards discarded this turn          | ✅          |                                                                                                                      |
 | `attacked`           | Number of cards that have attacked this turn | ✅          |                                                                                                                      |
+| `spellsPlayed`       | Number of spells played this turn            | ✅          |                                                                                                                      |
 | `evolveDeckFaceUp`   | Number of face up cards in the evolve deck   | ✅          |                                                                                                                      |
 | `evolveDeckFaceDown` | Number of face down cards in the evolve deck | ❌          |                                                                                                                      |
 | `turnsOnField`       | Number of turns this card has been on field  | ❌          | Count starts at 0 (cards placed this turn return `0` until next turn)<br>Cards that are not on the field return `-1` |
@@ -71,6 +72,7 @@ Arithmetic functions apply math to both sides of the value formula to calculate 
 | `+`    | Addition       | `1+H`<br>1 + Number of cards in hand                                                    |
 | `-`    | Subtraction    | `C-1`<br>Combo - 1                                                                      |
 | `*`    | Multiplication | `H*2`<br>Number of cards in hand * 2                                                    |
+| `%`    | Modulus        |                                                                                         |
 | `=`    | Equals         | `A=2`<br>If Attack is equal to 2, returns `1`, otherwise `0`                            |
 | `>`    | Greater Than   | `A>3`<br>If Attack is greater than 3, returns `1`, otherwise `0`                        |
 | `<`    | Less Than      | `D<3`<br>If Defense is less than 3, returns `1`, otherwise `0`                          |
