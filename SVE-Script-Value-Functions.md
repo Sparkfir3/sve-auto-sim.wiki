@@ -38,18 +38,24 @@ The following can be used as `<n1>`  or `<n2>` in place of a constant `int` to r
 ### Advanced Values
 The `#(<stat>)` number value is used to access advanced/infrequently used stats and info about players or cards. `<stat>` is the name of the stat to fetch, with an optional `<filter>` to apply to the given stat.
 
-| Field Name           | Description                                  | Has Filter | Notes                                                                                                                |
-| -------------------- | -------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| `destroyed`          | Number of cards destroyed this turn          | ✅          |                                                                                                                      |
-| `discarded`          | Number of cards discarded this turn          | ✅          |                                                                                                                      |
-| `attacked`           | Number of cards that have attacked this turn | ✅          |                                                                                                                      |
-| `spellsPlayed`       | Number of spells played this turn            | ✅          |                                                                                                                      |
-| `evolveDeckFaceUp`   | Number of face up cards in the evolve deck   | ✅          |                                                                                                                      |
-| `evolveDeckFaceDown` | Number of face down cards in the evolve deck | ❌          |                                                                                                                      |
-| `turnsOnField`       | Number of turns this card has been on field  | ❌          | Count starts at 0 (cards placed this turn return `0` until next turn)<br>Cards that are not on the field return `-1` |
+| Field Name                | Description                                                 | Has Filter | Notes                                                                                                                |
+| ------------------------- | ----------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
+| `attacked`                | Number of cards that have attacked this turn                | ✅         |                                                                                                                      |
+| `destroyed`               | Number of cards destroyed this turn                         | ✅         |                                                                                                                      |
+| `discarded`               | Number of cards discarded this turn                         | ✅         |                                                                                                                      |
+| `evolved`                 | Number of cards evolved this turn                           | ✅         |                                                                                                                      |
+| `evolveDeckFaceUp`        | Number of face up cards in the evolve deck                  | ✅         |                                                                                                                      |
+| `leftField`               | Number of cards that have left the player's field this turn | ✅         |                                                                                                                      |
+| `returnedToHandFromField` | Number of cards returned to hand from the field this turn   | ✅         |                                                                                                                      |
+| `spellsPlayed`            | Number of spells played this turn                           | ✅         |                                                                                                                      |
+| `evolveDeckFaceDown`      | Number of face down cards in the evolve deck                | ❌         |                                                                                                                      |
+| `playPoints`              | Player's current play points                                | ❌         |                                                                                                                      |
+| `maxPlayPoints`           | Player's current max play points                            | ❌         |                                                                                                                      |
+| `turnsOnField`            | Number of turns this card has been on the field             | ❌         | Count starts at 0 (cards placed this turn return `0` until next turn)<br>Cards that are not on the field return `-1` |
 
-Developer's Note: The advanced value function is the "miscellaneous" field, where things that are too infrequently used and/or complex to get their own letter/function are put.
+Developer's Note: The advanced value function is the "miscellaneous" field, where things that are too infrequently used and/or complex to get their own single letter/function are.
 
+---
 ## Conditional Functions
 Conditional functions are case-sensitive. If the conditional function is met, returns `<n2>` instead of `<n1>`. If `<n2>` is not provided and the condition is met, `<n2>` defaults to a value of 1.
 
@@ -72,6 +78,7 @@ Arithmetic functions apply math to both sides of the value formula to calculate 
 | `+`    | Addition       | `1+H`<br>1 + Number of cards in hand                                                    |
 | `-`    | Subtraction    | `C-1`<br>Combo - 1                                                                      |
 | `*`    | Multiplication | `H*2`<br>Number of cards in hand * 2                                                    |
+| `/`    | Division       | Integer division                                                                        |
 | `%`    | Modulus        |                                                                                         |
 | `=`    | Equals         | `A=2`<br>If Attack is equal to 2, returns `1`, otherwise `0`                            |
 | `>`    | Greater Than   | `A>3`<br>If Attack is greater than 3, returns `1`, otherwise `0`                        |
