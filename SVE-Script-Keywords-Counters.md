@@ -10,6 +10,7 @@ The following game keywords are supported:
 - Aura
 - Quick
 - Stack
+
 Currently, a card cannot have more than 1 instance of any given keyword, with the exception of `Stack`, which is handled internally as a counter, and has different logic than normal keywords. 
 
 ## Effects as Keywords

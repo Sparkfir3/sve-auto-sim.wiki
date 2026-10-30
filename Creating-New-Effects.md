@@ -26,8 +26,8 @@ If the new effect does not have any new argument types, it can be added to the p
 Examples:
 
 ```
-{ "DealDamage", new EffectParams("SVESimulator.SveDealDamageEffect",  EffectParameterType.Amount) }
-{ "GiveStat", new EffectParams("SVESimulator.SveGiveStatBoostEffect", EffectParameterType.StatType, EffectParameterType.Amount) }
+{ "DealDamage", new EffectParams("SveDealDamageEffect",  EffectParameterType.Amount) }
+{ "GiveStat", new EffectParams("SveGiveStatBoostEffect", EffectParameterType.StatType, EffectParameterType.Amount) }
 ```
 
 [Effects Folder]: https://github.com/Sparkfir3/sve-auto-sim/tree/main/Scripts/Gameplay/CardAbilities/Effects

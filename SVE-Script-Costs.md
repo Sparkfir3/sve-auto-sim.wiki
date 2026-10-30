@@ -32,6 +32,7 @@ Reminder that all ability parameters must end with a semicolon.
 | `(Banish, <target>)`<br>`(Banish, <target>, <filter>)`                                                 | Banishes target card(s) from field, matching the given filter function if provided ²                                                               |
 
 ¹ Untested for use outside of Act abilities
+
 ² Only supports the following target modes. Other modes might work but are untested.
 - `Self`
 - `AllPlayerCards`
@@ -52,6 +53,7 @@ Cost properties (also referred to in the code as "internal costs") are assigned 
 | `(Quick)`        | This ability is a `Quick` effect<br>Only for use with `Act` abilities (spells should use `keyword Quick`)                                                    |
 
 ¹ Only intended for use with `ComplexEffect` and its `payCost` function
+
 ² For use with auto-triggered abilities or effect sequences; Redundant on Act abilities
 
 

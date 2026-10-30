@@ -18,7 +18,9 @@ Effects that handle moving a card from one zone to another
 | `TopDeckToExAndTarget`  | `amount`, `effectName[]`                            | ❌      | ❌      | Send top card of player's deck to the EX area and perform given effects as `Sequence`                                    |
 
 ¹ The min/max target amount should be included in the `amount` and not the `filter`
+
 ² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
+
 ³ Example for `SearchFilteredOptions`:
 
 ```
@@ -62,6 +64,7 @@ See also:
 | `HandToFieldAndTarget`    | `amount`, `filter`, `effectName[]`  | ❌      | ❌      | Perform `HandToField`, then perform the given effects on target card(s)                |
 
 ¹ The min/max target amount should be included in the `amount` and not the `filter`
+
 ² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
 
 ### Cemetery to Zone Movement
@@ -79,7 +82,9 @@ See also:
 | `Salvage`                      | `amount`, `filter`¹                | ❌      | ❌²     | Add X cards from cemetery to hand                                                                                      |
 
 ¹ The min/max target amount should be included in the `amount` and not the `filter`
+
 ² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
+
 ³ Has alternate mode for target mode `TriggerCard` with no arguments, performing the effect on the card that triggered this effect
 
 ### Evolve Deck to Zone Movement
@@ -89,6 +94,7 @@ See also:
 | `SummonFromEvolveDeck`               | `filter`, `amount`  | ❌      | ❌      |                                                                                                                          |
 
 ¹ The min/max target amount should be included in the `amount` and not the `filter`
+
 ² `filter` is still used, but as an effect arg instead of a target modifier, meaning it is included in the effect parentheses and not after the `to` keyword
 
 ## Stat Effects
@@ -108,7 +114,9 @@ Effects that handle card stats, such as attack and defense. This includes a card
 | `DealDamageDivided`          | `amount`                                 | ❌      | ✅¹     | Deals X damage between specified number of target cards                  |
 
 ¹ Explicit number of targets as a min/max in the `filter` is required
+
 ² Does not support targeting leaders
+
 ³ Currently only supports the `Cost` stat
 
 ## Keyword Effects
