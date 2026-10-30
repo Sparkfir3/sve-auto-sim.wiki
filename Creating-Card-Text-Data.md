@@ -3,7 +3,9 @@ Card text data files contain all the text to display for cards and their effects
 # Creating the Text Data File
 Text data should only be created after an SVE script is complete and successfully compiles into the card library.
 
-To generate a new text data file:
+When compiling custom sets, card text data files are generated automatically and placed in a `TextData` subfolder in the custom set's folder.
+
+When working from the Unity editor, to generate a new text data file:
 - In the `Data/Resources/CardTextData` folder (and appropriate subfolder), create a new blank `.json` file (must be done in your file explorer)
 - In the `DatabaseController` object in the `MainMenu` scene (where you compiled the library/imported the SVE script), under the `Generate Text JSON` button:
 	- Place the SVE script in the `Base Script` field
@@ -46,7 +48,7 @@ The scenarios in which ability text data is displayed are:
 Any abilities/effects that will never display any text, such as spell cards or effects for a `Sequence` that don't have any targeting or selecting, do not require text data and can be removed from the text data file.
 
 ## Updating Text Data
-Effect text data must always be updated manually, but non-effect data (card text, trait, etc.) can be automatically synced with an SVE script file by re-generating the card text data JSON using the existing text data file as the output. This should maintain all changes to effect text data while updating the remaining data.
+Effect text data must always be updated manually, but non-effect data (card text, trait, etc.) can be automatically synced with an SVE script file by re-generating the card text data JSON using the existing text data file as the output. This *should* maintain all changes to effect text data while updating the remaining data.
 
 # Text Formatting
 In-line icons and symbols, such as `Fanfare` and `Last Words`, should be formatted using text in brackets (case-sensitive). The list of available symbols is:
@@ -63,6 +65,8 @@ In-line icons and symbols, such as `Fanfare` and `Last Words`, should be formatt
 | Class             | `[forestcraft]` `[swordcraft]` etc<br>OR `[forest]` `[sword]` `[neutral]` etc |
 | Engage/Rest       | `[engage]`                                                                    |
 | Quick             | `[quick]`                                                                     |
+| Quick (Mini)      | `[q]`                                                                         |
+| Feed/Carrot       | `[feed]`                                                                      |
 
 # Examples
 ```
