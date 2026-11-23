@@ -49,8 +49,26 @@ Internal keywords are keywords that are automatically assigned to cards, either 
 
 ---
 # Counters
-List of supported counter names:
+List of supported counter names (in order of set release/introduction/internal ID):
 - Stack
 - Spell
 - Prayer
 - Fable
+- Soul
+- Lightning
+- Grace
+- Calamity
+- Mana
+- Dormancy
+- Seasonal
+- DivineWater
+- FightingSpirit
+- Arrow
+- Gigabyte
+- Curse
+- Fusion
+- Pain
+- Reversal
+- Passion
+- Bunclie
+- Battery
