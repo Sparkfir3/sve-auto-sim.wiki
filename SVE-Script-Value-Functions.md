@@ -19,39 +19,44 @@ To perform nested value functions, either `n` value can be replaced with another
 ## Dynamic Number Values
 The following can be used as `<n1>`  or `<n2>` in place of a constant `int` to return a dynamic value.
 
-| Syntax                                | Returns                                                  | Example                                             |
-| ------------------------------------- | -------------------------------------------------------- | --------------------------------------------------- |
-| `f(<filter>)`                         | Count of cards on <u>F</u>ield<br>with filter            | `f(FE)`<br>Number of Evolved Followers on field     |
-| `x(<filter>)`                         | Count of cards in E<u>X</u> area with filter             | `x(KS)`<br>Number of spell tokens in EX area<br>    |
-| `y(<filter>)`                         | Count of cards in cemeter<u>y</u> with filter            | `y(F)`<br>Number of Followers in cemetery           |
-| `p(<filter>)`                         | Count of cards on O<u>p</u>ponent's Field<br>with filter | `p(A)`<br>Number of Amulets on opponent's field     |
-| `C`                                   | <u>C</u>ombo (number of cards played this turn)          |                                                     |
-| `H`                                   | Number of cards in <u>h</u>and                           |                                                     |
-| `H(<filter>)`                         | Number of cards in <u>h</u>and with filter               | `H(F)`<br>Number of followers in hand               |
-| `A`                                   | This card's <u>A</u>ttack                                |                                                     |
-| `D`                                   | This card's <u>D</u>efense                               |                                                     |
-| `P`                                   | This card's <u>P</u>lay Point Cost                       |                                                     |
-| `r(<counterName>)`                    | Amount of specified counte<u>r</u> on this card          | `r(Stack)`<br>Number of Stack counters on this card |
-| `L`                                   | <u>L</u>eader's defense                                  |                                                     |
-| `#(<field>)`<br>`#(<field>,<filter>)` | Advanced values                                          | See below                                           |
+| Syntax                                | Returns                                               | Example                                              |
+| ------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| `f(<filter>)`                         | Count of cards on <u>f</u>ield<br>with filter         | `f(FE)`<br>Number of Evolved Followers on field      |
+| `x(<filter>)`                         | Count of cards in E<u>X</u> area with filter          | `x(KS)`<br>Number of spell tokens in EX area<br>     |
+| `y(<filter>)`                         | Count of cards in cemeter<u>y</u> with filter         | `y(F)`<br>Number of Followers in cemetery            |
+| `p(<filter>)`                         | Count of cards on o<u>p</u>ponent's field with filter | `p(A)`<br>Number of Amulets on opponent's field      |
+| `z(<filter>)`                         | Count of cards in opponent's cemetery with filter     | `z(F)`<br>Number of Followers in opponent's cemetery |
+| `C`                                   | <u>C</u>ombo (number of cards played this turn)       |                                                      |
+| `H`                                   | Number of cards in <u>h</u>and                        |                                                      |
+| `H(<filter>)`                         | Number of cards in <u>h</u>and with filter            | `H(F)`<br>Number of followers in hand                |
+| `A`                                   | This card's <u>A</u>ttack                             |                                                      |
+| `D`                                   | This card's <u>D</u>efense                            |                                                      |
+| `P`                                   | This card's <u>P</u>lay Point Cost                    |                                                      |
+| `r(<counterName>)`                    | Amount of specified counte<u>r</u> on this card       | `r(Stack)`<br>Number of Stack counters on this card  |
+| `L`                                   | <u>L</u>eader's defense                               |                                                      |
+| `#(<field>)`<br>`#(<field>,<filter>)` | Advanced values                                       | See below                                            |
 
 ### Advanced Values
 The `#(<stat>)` number value is used to access advanced/infrequently used stats and info about players or cards. `<stat>` is the name of the stat to fetch, with an optional `<filter>` to apply to the given stat.
 
-| Field Name                | Description                                                 | Has Filter | Notes                                                                                                                |
-| ------------------------- | ----------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| `attacked`                | Number of cards that have attacked this turn                | ✅         |                                                                                                                      |
-| `destroyed`               | Number of cards destroyed this turn                         | ✅         |                                                                                                                      |
-| `discarded`               | Number of cards discarded this turn                         | ✅         |                                                                                                                      |
-| `evolved`                 | Number of cards evolved this turn                           | ✅         |                                                                                                                      |
-| `evolveDeckFaceUp`        | Number of face up cards in the evolve deck                  | ✅         |                                                                                                                      |
-| `leftField`               | Number of cards that have left the player's field this turn | ✅         |                                                                                                                      |
-| `returnedToHandFromField` | Number of cards returned to hand from the field this turn   | ✅         |                                                                                                                      |
-| `spellsPlayed`            | Number of spells played this turn                           | ✅         |                                                                                                                      |
-| `evolveDeckFaceDown`      | Number of face down cards in the evolve deck                | ❌         |                                                                                                                      |
-| `playPoints`              | Player's current play points                                | ❌         |                                                                                                                      |
-| `maxPlayPoints`           | Player's current max play points                            | ❌         |                                                                                                                      |
-| `turnsOnField`            | Number of turns this card has been on the field             | ❌         | Count starts at 0 (cards placed this turn return `0` until next turn)<br>Cards that are not on the field return `-1` |
+| Field Name                | Description                                                           | Has Filter | Notes                                                                                                                |
+| ------------------------- | --------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
+| `attacked`                | Number of cards that have attacked this turn                          | ✅         |                                                                                                                      |
+| `destroyed`               | Number of cards destroyed this turn                                   | ✅         |                                                                                                                      |
+| `discarded`               | Number of cards discarded this turn                                   | ✅         |                                                                                                                      |
+| `evolved`                 | Number of cards evolved this turn                                     | ✅         |                                                                                                                      |
+| `evolveDeckFaceUp`        | Number of face up cards in the evolve deck                            | ✅         |                                                                                                                      |
+| `leftField`               | Number of cards that have left the player's field this turn           | ✅         |                                                                                                                      |
+| `returnedToHandFromField` | Number of cards returned to hand from the field this turn             | ✅         |                                                                                                                      |
+| `spellsPlayed`            | Number of spells played this turn                                     | ✅         |                                                                                                                      |
+| `evolveDeckFaceDown`      | Number of face down cards in the evolve deck                          | ❌         |                                                                                                                      |
+| `playPoints`              | Player's current play points                                          | ❌         |                                                                                                                      |
+| `maxPlayPoints`           | Player's current max play points                                      | ❌         |                                                                                                                      |
+| `evolvePoints`            | Player's current evolve points                                        | ❌         |                                                                                                                      |
+| `superEvolvePoints`       | Player's current super evolve points                                  | ❌         |                                                                                                                      |
+| `turnNumber`              | Current player's turn number                                          | ❌         |                                                                                                                      |
+| `turnsOnField`            | Number of turns this card has been on the field                       | ❌         | Count starts at 0 (cards placed this turn return `0` until next turn)<br>Cards that are not on the field return `-1` |
+| `isOnFieldFromCemetery`   | 1 if thsi card was placed on the field from the cemetery, 0 otherwise | ❌         |                                                                                                                      |
 
 Developer's Note: The advanced value function is the "miscellaneous" field, where things that are too infrequently used and/or complex to get their own single letter/function are.
 

@@ -8,6 +8,7 @@ Filter functions are strings used to filter effect targets. A blank filter funct
 | `E`                                        | <u>E</u>volved         |                                                                                                                                                                                                                                       |
 | `V`                                        | Ad<u>v</u>anced        |                                                                                                                                                                                                                                       |
 | `K`                                        | To<u>k</u>en           |                                                                                                                                                                                                                                       |
+| `T`                                        | Cres<u>t</u>           |                                                                                                                                                                                                                                       |
 | `R`                                        | <u>R</u>eserved        | Untapped. All cards not on the field are considered reserved                                                                                                                                                                          |
 | `N`                                        | E<u>n</u>gaged         | Tapped. All cards not on the field are considered not engaged                                                                                                                                                                         |
 | `C`                                        | Ra<u>c</u>ing          |                                                                                                                                                                                                                                       |
@@ -25,7 +26,7 @@ Filter functions are strings used to filter effect targets. A blank filter funct
 | `#(<field>)`                               | Advanced Filter        | See Advanced Filters section below                                                                                                                                                                                                    |
 | `i(<int>[])`                               | Instance IDs           | ⚠️ FOR INTERNAL/BACKEND USE ONLY<br>Filters for cards with given instance IDs                                                                                                                                                         |
 
-Special Parameters:
+## Special Parameters:
 
 | Syntax           | Filter                       | Notes                                                                                                           |
 | ---------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -34,11 +35,12 @@ Special Parameters:
 | `\|(<filter>)`   | Filter OR                    | Define a second filter formula that can be passed instead of the main one                                       |
 | `n^`             | Name Exclusive OR            | Selected cards must have different names from each other¹                                                       |
 | `p^`             | Play Point Cost Exclusive OR | Selected cards must have different base costs from each other¹                                                  |
+| `pE(<amount>)`   | Play Point Sum Total         | Selected cards must have a total cost of X or lower¹                                                            |
 
-¹ Currently only supported by effects that select cards from the deck, cemetery, or evolve deck, or for value formulas that count cards in a zone by filter
+¹ Currently only supported by effects that select cards from the deck, cemetery, or evolve deck, or for value formulas that count cards in a zone by filter. Does not work with special parameter `Filter OR`.
 
 ---
-## Advanced Filters
+# Advanced Filters
 The `#(<field>)` filter is used to access advanced/infrequently used information about cards.
 
 Using multiple advanced filters at once is not currently supported.
@@ -51,7 +53,7 @@ Using multiple advanced filters at once is not currently supported.
 Developer's Note: The advanced filter is the "miscellaneous" field, where things that are too infrequently used to get their own letter/function are put.
 
 ---
-## Shortcut Filters
+# Shortcut Filters
 Shortcuts can be used as shorthand for commonly used filters. All shortcuts start with a `#` symbol.
 
 Internally, these are replaced with it's corresponding value, as if the full filter was typed out, and *does not* have unique logic for handling. Because of this, shortcuts do not support inverse filters `!`.

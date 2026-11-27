@@ -25,18 +25,19 @@ Outside of being the first ability on a spell card, the `Spell` trigger is used 
 
 | Syntax                         | Uses Filter | Description                                                                  |
 | ------------------------------ | ----------- | ---------------------------------------------------------------------------- |
-| `Fanfare`                      | ❌          |                                                                              |
-| `FanfareHand`                  | ❌          | When this card is placed on the stage from hand                              |
-| `FanfareNotHand`               | ❌          | When this card is placed on the stage from any zone besides the hand         |
-| `LastWords`                    | ❌          |                                                                              |
-| `OnLeaveField`                 | ❌          | When this card leaves the field (to any zone)                                |
-| `OnReturnToHandFromField`      | ❌          | When this card goes from the field to the player's hand                      |
-| `OnOtherEnterField`            | ✅          | When a card (that is not this card) enters this player's field               |
-| `OnOtherLeaveField`            | ✅          | When a card (that is not this card) leaves this player's field               |
-| `OnOtherReturnToHandFromField` | ✅          | When a card (that is not this card) goes from the field to the player's hand |
-| `OnOpponentCardEnterField`     | ✅          | When an opponent's card enters that player's field                           |
-| `OnOpponentCardLeaveField`     | ✅          | When an opponent's card leaves that player's field                           |
-| `OnOpponentCardDestroyed`      | ✅          | When an opponent's card is destroyed                                         |
+| `Fanfare`                      | ❌           |                                                                              |
+| `FanfareHand`                  | ❌           | When this card is placed on the stage from hand                              |
+| `FanfareNotHand`               | ❌           | When this card is placed on the stage from any zone besides the hand         |
+| `LastWords`                    | ❌           |                                                                              |
+| `OnLeaveField`                 | ❌           | When this card leaves the field (to any zone)                                |
+| `OnReturnToHandFromField`      | ❌           | When this card goes from the field to the player's hand                      |
+| `OnOtherEnterField`            | ✅           | When a card (that is not this card) enters this player's field               |
+| `OnOtherLeaveField`            | ✅           | When a card (that is not this card) leaves this player's field               |
+| `OnOtherFieldToCemetery`       | ✅           | When a card (that is not this card) goes from the field to the cemetery      |
+| `OnOtherReturnToHandFromField` | ✅           | When a card (that is not this card) goes from the field to the player's hand |
+| `OnOpponentCardEnterField`     | ✅           | When an opponent's card enters that player's field                           |
+| `OnOpponentCardLeaveField`     | ✅           | When an opponent's card leaves that player's field                           |
+| `OnOpponentCardDestroyed`      | ✅           | When an opponent's card is destroyed                                         |
 
 ### Card Movement (Other)
 
@@ -70,13 +71,15 @@ Outside of being the first ability on a spell card, the `Spell` trigger is used 
 
 ### Game Phases & Other
 
-| Syntax                   | Uses Filter | Description                               |
-| ------------------------ | ----------- | ----------------------------------------- |
-| `StartMainPhase`         | ❌          | Start of your main phase                  |
-| `StartOpponentMainPhase` | ❌          | Start of your opponent's main phase       |
-| `StartEndPhase`          | ❌          | Start of your end phase                   |
-| `OnLeaderGainDefense`    | ❌          |                                           |
-| `OnSelectedForAbility`   | ❌          | When this card is targeted for an ability |
+| Syntax                     | Uses Filter | Description                                               |
+| -------------------------- | ----------- | --------------------------------------------------------- |
+| `StartMainPhase`           | ❌           | Start of your main phase                                  |
+| `StartMainPhaseFromExArea` | ❌           | Start of your main phase (if this card is in the EX area) |
+| `StartOpponentMainPhase`   | ❌           | Start of your opponent's main phase                       |
+| `StartEndPhase`            | ❌           | Start of your end phase                                   |
+| `StartEndPhaseFromExArea`  | ❌           | Start of your end phase (if this card is in the EX area)  |
+| `OnLeaderGainDefense`      | ❌           |                                                           |
+| `OnSelectedForAbility`     | ❌           | When this card is targeted for an ability                 |
 
 ### Non-Standard Triggers
 
@@ -125,32 +128,34 @@ effect <effect name>(<args>) to <target> <filter>;
 ## List of Effect Targets
 Unless specified otherwise, all target modes only target cards on the field by default
 
-| Target Name                  | Notes                                                                                                                                            |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Self`                       | Usually the card performing the effect<br>For some effects (such as `DrawCard`), targets corresponding player<br>Ignores any filter, if provided |
-| `Leader`                     | Owner player's leader                                                                                                                            |
-| `AllPlayerCards`             | All cards on owner player's field                                                                                                                |
-| `AllPlayerCardsEx`           | All cards in owner player's EX area                                                                                                              |
-| `AllPlayerCardsFieldAndEx`   | All cards on owner player's field and EX area                                                                                                    |
-| `AllPlayerCardsAndLeader`    | All cards on owner player's field and player's leader                                                                                            |
-| `TargetPlayerCard`           | Target card(s) on owner player's field                                                                                                           |
-| `TargetPlayerCardEx`         | Target card(s) in owner player's EX area                                                                                                         |
-| `TargetPlayerCardFieldOrEx`  | Target card(s) on owner player's field or EX area                                                                                                |
-| `TargetPlayerCardOrLeader`   | ⚠️ Not implemented ⚠️                                                                                                                            |
-| `Opponent`                   |                                                                                                                                                  |
-| `OpponentLeader`             |                                                                                                                                                  |
-| `AllOpponentCards`           | All cards on opponent's field                                                                                                                    |
-| `AllOpponentCardsEx`         | All cards on opponent's player's EX area                                                                                                         |
-| `AllOpponentCardsFieldAndEx` | All cards on opponent's field and EX area                                                                                                        |
-| `TargetOpponentCard`         | Target card(s) on opponent player's field                                                                                                        |
-| `TargetOpponentCardOrLeader` | Target card(s) on opponent player's field, or opponent leader<br>Filters do not affect being able to target a leader                             |
-| `TargetOpponentCardEx`       | Target card(s) on opponent player's EX area                                                                                                      |
-| `AllCards`                   | All cards on both player's fields                                                                                                                |
-| `TargetCard`                 | Target card(s) on either/both player's fields                                                                                                    |
-| `AllPlayers`                 |                                                                                                                                                  |
-| `AllLeaders`                 |                                                                                                                                                  |
-| `TriggerCard`                | Card that triggered this effect<br>Used by the `OnOther` family of ability triggers                                                              |
-| `MultiTargetMode`            | Advanced targeting using multiple target-filter pairs at once<br>Detailed write-up coming soon (tm)                                              |
+| Target Name                  | Notes                                                                                                                                                           |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Self`                       | Usually the card performing the effect (on the field)<br>For some effects (such as `DrawCard`), targets corresponding player<br>Ignores any filter, if provided |
+| `SelfFromHand`               | The card performing the effect in hand<br>Used for `ActFromHand`                                                                                                |
+| `SelfFromEx`                 | The card performing the effect in the EX area<br>Used for `ActFromExArea`                                                                                       |
+| `Leader`                     | Owner player's leader                                                                                                                                           |
+| `AllPlayerCards`             | All cards on owner player's field                                                                                                                               |
+| `AllPlayerCardsEx`           | All cards in owner player's EX area                                                                                                                             |
+| `AllPlayerCardsFieldAndEx`   | All cards on owner player's field and EX area                                                                                                                   |
+| `AllPlayerCardsAndLeader`    | All cards on owner player's field and player's leader                                                                                                           |
+| `TargetPlayerCard`           | Target card(s) on owner player's field                                                                                                                          |
+| `TargetPlayerCardEx`         | Target card(s) in owner player's EX area                                                                                                                        |
+| `TargetPlayerCardFieldOrEx`  | Target card(s) on owner player's field or EX area                                                                                                               |
+| `TargetPlayerCardOrLeader`   | ⚠️ Not implemented ⚠️                                                                                                                                           |
+| `Opponent`                   |                                                                                                                                                                 |
+| `OpponentLeader`             |                                                                                                                                                                 |
+| `AllOpponentCards`           | All cards on opponent's field                                                                                                                                   |
+| `AllOpponentCardsEx`         | All cards on opponent's player's EX area                                                                                                                        |
+| `AllOpponentCardsFieldAndEx` | All cards on opponent's field and EX area                                                                                                                       |
+| `TargetOpponentCard`         | Target card(s) on opponent player's field                                                                                                                       |
+| `TargetOpponentCardOrLeader` | Target card(s) on opponent player's field, or opponent leader<br>Filters do not affect being able to target a leader                                            |
+| `TargetOpponentCardEx`       | Target card(s) on opponent player's EX area                                                                                                                     |
+| `AllCards`                   | All cards on both player's fields                                                                                                                               |
+| `TargetCard`                 | Target card(s) on either/both player's fields                                                                                                                   |
+| `AllPlayers`                 |                                                                                                                                                                 |
+| `AllLeaders`                 |                                                                                                                                                                 |
+| `TriggerCard`                | Card that triggered this effect<br>Used by the `OnOther` family of ability triggers                                                                             |
+| `MultiTargetMode`            | Advanced targeting using multiple target-filter pairs at once<br>Detailed write-up coming soon (tm)                                                             |
 
 ---
 # A "Flow Chart" Analogy
